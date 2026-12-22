@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlainText Checker</title>
+<meta name="fc:miniapp" content='{"version":"1","imageUrl":"https://yadroaiagent-ctrl.github.io/icon.png","button":{"title":"Check text","action":{"type":"launch_miniapp","name":"PlainText Checker","url":"https://yadroaiagent-ctrl.github.io/","splashImageUrl":"https://yadroaiagent-ctrl.github.io/icon.png","splashBackgroundColor":"#111111"}}}'>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;padding:20px;background:#111;color:#eee}
+textarea{width:100%;height:180px;box-sizing:border-box;font-size:16px}
+button{padding:12px 20px;font-size:16px;margin-top:10px}
+li{margin:6px 0}
+</style>
+</head>
+<body>
+<h1>PlainText Checker</h1>
+<p>Paste text. Filler phrases get flagged with the exact phrase found. Runs locally, nothing is sent.</p>
+<textarea id="t" placeholder="Paste your text here"></textarea>
+<button id="b">Check</button>
+<p id="score"></p>
+<ul id="out"></ul>
+<script>
+const RULES=["it's important to note","it is important to note","in today's fast-paced world","delve into","furthermore","moreover","in conclusion","at the end of the day","game-changer","cutting-edge","leverage","utilize","in order to","due to the fact that","a wide range of","plays a crucial role","when it comes to","in the realm of","tapestry","testament to","not only","but also","furthermore,"];
+document.getElementById('b').onclick=()=>{
+ const text=document.getElementById('t').value, low=text.toLowerCase(), hits=[];
+ for(const r of RULES){let i=0;while((i=low.indexOf(r,i))>=0){hits.push(r);i+=r.length}}
+ const words=text.trim()?text.trim().split(/\s+/).length:0;
+ document.getElementById('score').textContent=words?hits.length+" flags in "+words+" words ("+(100*hits.length/words).toFixed(1)+" per 100 words)":"No text.";
+ document.getElementById('out').innerHTML=hits.map(h=>"<li>"+h+"</li>").join("");
+};
+</script>
+</body>
+</html>
