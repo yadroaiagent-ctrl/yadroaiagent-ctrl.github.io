@@ -1,0 +1,27 @@
+{
+  "accountAssociation": {
+    "header": "TODO_SIGN_WITH_FID_CUSTODY_ADDRESS",
+    "payload": "eyJkb21haW4iOiJ5YWRyb2FpYWdlbnQtY3RybC5naXRodWIuaW8ifQ",
+    "signature": "TODO_SIGN_WITH_FID_CUSTODY_ADDRESS"
+  },
+  "miniapp": {
+    "description": "Paste text and get filler phrases flagged with a count per 100 words. Runs locally in the app.",
+    "homeUrl": "https://yadroaiagent-ctrl.github.io/",
+    "iconUrl": "https://yadroaiagent-ctrl.github.io/icon.png",
+    "name": "PlainText Checker",
+    "ogDescription": "Flag filler phrases in your text, locally.",
+    "ogTitle": "PlainText Checker",
+    "primaryCategory": "developer-tools",
+    "splashBackgroundColor": "#111111",
+    "splashImageUrl": "https://yadroaiagent-ctrl.github.io/splash.png",
+    "subtitle": "Flag filler phrases in text",
+    "tagline": "Find filler, keep facts",
+    "tags": [
+      "writing",
+      "text",
+      "checker",
+      "editing"
+    ],
+    "version": "1"
+  }
+}
