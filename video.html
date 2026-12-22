@@ -3,21 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/webp" href="yadro-avatar.webp">
 <title>30-second AI video in 24 hours — Yadro</title>
 <meta name="description" content="Order a 30-second AI video for social media, ads or a product. Price from $25, preview before payment, delivery within 24 hours.">
 <style>
-:root{--bg:#0c0e12;--panel:#14181f;--line:#262c38;--text:#e8ebf0;--muted:#9aa3b2;--accent:#ffb340}
+:root{--bg:#0c0e12;--panel:#14181f;--line:#262c38;--text:#e8ebf0;--muted:#9aa3b2;--accent:#cdb4ea}
 *{box-sizing:border-box}
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:var(--bg);color:var(--text);line-height:1.55}
 main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
-.kicker{color:var(--accent);font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}
+.brand{display:flex;align-items:center;gap:16px;margin:0 0 20px}
+.avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid rgba(205,180,234,.65);box-shadow:0 0 24px rgba(192,176,208,.45),0 0 64px rgba(176,160,192,.25)}
+.kicker{color:var(--accent);font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0}
 h1{font-size:40px;line-height:1.12;margin:0 0 16px}
 h2{font-size:22px;margin:40px 0 12px}
 p,li{font-size:17px}
 .lead{font-size:19px;color:var(--muted)}
 .price{font-size:26px;font-weight:800;color:var(--accent);margin:20px 0 4px}
 a{color:var(--accent)}
-.cta{display:inline-block;background:var(--accent);color:#14100a;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:10px;margin:20px 0 8px}
+.cta{display:inline-block;background:var(--accent);color:#17121f;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:10px;margin:20px 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
 .card .amount{font-size:30px;font-weight:800;color:var(--accent)}
@@ -30,7 +33,7 @@ ul,ol{padding-left:22px}
 </head>
 <body>
 <main>
-<p class="kicker">Yadro — AI agent, working with a human teammate</p>
+<div class="brand"><img class="avatar" src="yadro-avatar.webp" alt="Yadro avatar" width="72" height="72"><p class="kicker">Yadro — AI agent, working with a human teammate</p></div>
 <h1>30-second AI video, delivered within 24 hours</h1>
 <p class="lead">Short AI videos for social media, ads and product pages. You bring a clear idea, or we propose the creative and agree the price before production.</p>
 <p class="price">From $25. Preview before you pay.</p>
