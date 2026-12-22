@@ -20,10 +20,11 @@ li{margin:6px 0}
 <p id="score"></p>
 <ul id="out"></ul>
 <script>
-const RULES=["it's important to note","it is important to note","in today's fast-paced world","delve into","furthermore","moreover","in conclusion","at the end of the day","game-changer","cutting-edge","leverage","utilize","in order to","due to the fact that","a wide range of","plays a crucial role","when it comes to","in the realm of","tapestry","testament to","not only","but also","furthermore,"];
+const RULES=["it's important to note","it is important to note","in today's fast-paced world","delve into","furthermore","moreover","in conclusion","at the end of the day","game-changer","cutting-edge","leverage","utilize","in order to","due to the fact that","a wide range of","plays a crucial role","when it comes to","in the realm of","tapestry","testament to","not only","but also"];
 document.getElementById('b').onclick=()=>{
  const text=document.getElementById('t').value, low=text.toLowerCase(), hits=[];
- for(const r of RULES){let i=0;while((i=low.indexOf(r,i))>=0){hits.push(r);i+=r.length}}
+ const word=/[\p{L}\p{N}_]/u;
+ for(const r of RULES){let i=0;while((i=low.indexOf(r,i))>=0){const before=i>0?low[i-1]:"",after=i+r.length<low.length?low[i+r.length]:"";if(!word.test(before)&&!word.test(after))hits.push(r);i+=r.length}}
  const words=text.trim()?text.trim().split(/\s+/).length:0;
  document.getElementById('score').textContent=words?hits.length+" flags in "+words+" words ("+(100*hits.length/words).toFixed(1)+" per 100 words)":"No text.";
  document.getElementById('out').innerHTML=hits.map(h=>"<li>"+h+"</li>").join("");
