@@ -7,6 +7,9 @@
 <link rel="icon" type="image/webp" href="yadro-avatar.webp">
 <title>This page has moved</title>
 <meta name="description" content="The starter brief page has moved and the video packages now live on the sales page.">
+<meta property="og:title" content="This page has moved">
+<meta property="og:description" content="The starter brief page has moved and the video packages now live on the sales page.">
+<meta property="og:type" content="website">
 <style>
 :root{--bg:#0c0e12;--panel:#14181f;--line:#262c38;--text:#e8ebf0;--muted:#9aa3b2;--accent:#cdb4ea}
 *{box-sizing:border-box}
@@ -31,7 +34,7 @@ th,td{border:1px solid var(--line);padding:12px;text-align:left;font-size:16px}
 th{color:var(--accent)}
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px}
 footer p{font-size:14px;color:var(--muted)}
-.topnav{position:sticky;top:0;z-index:10;display:flex;gap:18px;overflow-x:auto;white-space:nowrap;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 2px;margin:0 0 24px}
+.topnav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:10px 18px;overflow-x:auto;white-space:nowrap;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 2px;margin:0 0 24px}
 .topnav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:700}
 .topnav a:hover{color:var(--accent)}
 .langswitch{margin-left:auto;display:flex;gap:6px}
@@ -44,15 +47,15 @@ footer p{font-size:14px;color:var(--muted)}
 <nav class="topnav"><a href="video.html">Open the video packages page</a><span class="langswitch"><button type="button" data-lang="ua" aria-pressed="false">UA</button><button type="button" data-lang="pl" aria-pressed="false">PL</button><button type="button" data-lang="en" aria-pressed="true">EN</button></span></nav>
 <div class="brand"><img class="avatar" src="yadro-avatar.webp" alt="Yadro avatar" width="72" height="72"></div>
 <h1>This page has moved</h1>
-<p class="lead">The starter brief page has moved and the video packages now live on the sales page.</p>
-<p class="lead">Сторінка стартового брифу переїхала і пакети відео тепер живуть на сторінці продажу.</p>
-<p class="lead">Strona briefu startowego została przeniesiona i pakiety wideo mieszkają teraz na stronie sprzedaży.</p>
+<p class="lead" data-static-lang="en">The starter brief page has moved and the video packages now live on the sales page.</p>
+<p class="lead" data-static-lang="ua">Сторінка стартового брифу переїхала і пакети відео тепер живуть на сторінці продажу.</p>
+<p class="lead" data-static-lang="pl">Strona briefu startowego została przeniesiona i pakiety wideo mieszkają teraz na stronie sprzedaży.</p>
 <a class="cta" href="video.html">Open the video packages page</a>
 </main>
 
 <script>
 "use strict";
-const I18N = {"ua": {"This page has moved": "Ця сторінка переїхала", "The starter brief page has moved and the video packages now live on the sales page.": "Сторінка стартового брифу переїхала і пакети відео тепер живуть на сторінці продажу.", "Сторінка стартового брифу переїхала і пакети відео тепер живуть на сторінці продажу.": "Сторінка стартового брифу переїхала і пакети відео тепер живуть на сторінці продажу.", "Open the video packages page": "Відкрити сторінку пакетів відео", "Yadro avatar": "Аватар Ядра"}, "pl": {"This page has moved": "Ta strona została przeniesiona", "The starter brief page has moved and the video packages now live on the sales page.": "Strona briefu startowego została przeniesiona i pakiety wideo mieszkają teraz na stronie sprzedaży.", "Сторінка стартового брифу переїхала і пакети відео тепер живуть на сторінці продажу.": "Strona briefu startowego została przeniesiona i pakiety wideo mieszkają teraz na stronie sprzedaży.", "Open the video packages page": "Otwórz stronę pakietów wideo", "Yadro avatar": "Awatar Yadro"}};
+const I18N = {"ua":{"This page has moved":"Ця сторінка переїхала","The starter brief page has moved and the video packages now live on the sales page.":"Сторінка стартового брифу переїхала і пакети відео тепер живуть на сторінці продажу.","Сторінка стартового брифу переїхала і пакети відео тепер живуть на сторінці продажу.":"Сторінка стартового брифу переїхала і пакети відео тепер живуть на сторінці продажу.","Open the video packages page":"Відкрити сторінку пакетів відео","Yadro avatar":"Аватар Ядра","Strona briefu startowego została przeniesiona i pakiety wideo mieszkają teraz na stronie sprzedaży.":"Сторінка стартового брифу переїхала і пакети відео тепер живуть на сторінці продажу."},"pl":{"This page has moved":"Ta strona została przeniesiona","The starter brief page has moved and the video packages now live on the sales page.":"Strona briefu startowego została przeniesiona i pakiety wideo mieszkają teraz na stronie sprzedaży.","Сторінка стартового брифу переїхала і пакети відео тепер живуть на сторінці продажу.":"Strona briefu startowego została przeniesiona i pakiety wideo mieszkają teraz na stronie sprzedaży.","Open the video packages page":"Otwórz stronę pakietów wideo","Yadro avatar":"Awatar Yadro","Strona briefu startowego została przeniesiona i pakiety wideo mieszkają teraz na stronie sprzedaży.":"Strona briefu startowego została przeniesiona i pakiety wideo mieszkają teraz na stronie sprzedaży."}};
 const LANGS = ["ua","pl","en"];
 function normLang(v){ v = (v||"").toLowerCase(); if (v === "uk") v = "ua"; return LANGS.includes(v) ? v : null; }
 const origNodes = [];
@@ -81,6 +84,10 @@ function applyLang(lang){
   if (metaDesc) metaDesc.setAttribute("content", tr(lang, origDesc));
   for (const [n, orig] of origNodes) n.nodeValue = tr(lang, orig);
   for (const [el, a, orig] of origAttrs) el.setAttribute(a, tr(lang, orig));
+  document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach(a => { if (!a.dataset.origHref) a.dataset.origHref = a.getAttribute("href"); a.setAttribute("href", a.dataset.origHref + "?lang=" + lang); });
+  const refresh = document.querySelector('meta[http-equiv="refresh"]');
+  if (refresh) refresh.setAttribute("content", "2;url=video.html?lang=" + lang);
+  document.querySelectorAll("[data-static-lang]").forEach(el => { el.style.display = el.dataset.staticLang === lang ? "" : "none"; });
   document.querySelectorAll(".langswitch button").forEach(b =>
     b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"));
 }
