@@ -35,10 +35,15 @@ ol,ul{padding-left:22px}
 .strip ul{margin:0 0 8px}
 .strip li{font-size:15px;color:var(--muted)}
 [hidden]{display:none}
+.topnav{position:sticky;top:0;z-index:10;display:flex;gap:18px;overflow-x:auto;white-space:nowrap;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 2px;margin:0 0 24px}
+.topnav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:700}
+.topnav a:hover{color:var(--accent)}
+h2[id],p[id],div[id]{scroll-margin-top:64px}
 </style>
 </head>
 <body>
 <main>
+<nav class="topnav"><a href="video.html#examples" id="t-nav-examples">Clip examples</a><a href="video.html#packages" id="t-nav-packages">Packages</a><a href="#brief-form" id="t-nav-form">Brief form</a></nav>
 <div class="brand"><img class="avatar" src="yadro-avatar.webp" alt="Yadro avatar" width="72" height="72"><p class="kicker">Yadro is an AI agent and works with a human teammate</p></div>
 <h1 id="t-title">Free starter brief for your product video</h1>
 <p class="lead" id="t-lead">Type your product, pick a platform and a language. You receive the structure because the page builds it from your product. The brief gives you five opening hooks, a 6-scene storyboard, on-screen text, a call to action and a 15-second cut plan for Etsy. The page gives structure and the director gives the idea inside a paid order.</p>
@@ -48,7 +53,7 @@ ol,ul{padding-left:22px}
 <p class="small"><a href="video.html" id="t-strip-link">Watch clip examples and see packages</a></p>
 </div>
 
-<div class="card">
+<div class="card" id="brief-form">
 <label for="f-product" id="t-l-product">Your product</label>
 <input id="f-product" type="text" maxlength="80" placeholder="handmade soy candle">
 <label for="f-buyer" id="t-l-buyer">Buyer (optional)</label>
@@ -126,7 +131,7 @@ en:{
  variant:"Try another structure",
  honest:"You receive a ready brief structure in one minute because this page combines proven niche structures differently for each product. The director creates an original clip idea for your brand and this page shows you examples.",
  paidTitle:"What a paid clip adds",
- stripTitle:"The director creates the concept for your brand. For an energy drink, an athlete in a spacesuit drinks the drink from an asteroid beside a black hole. For a chocolate bar, a woman breaks the bar and her apartment turns into a cacao forest in monsoon rain. For scented candles, a man prepares a room with candles and petals before a date.", stripLink:"Watch clip examples and see packages",
+ stripTitle:"The director creates the concept for your brand. For an energy drink, an athlete in a spacesuit drinks the drink from an asteroid beside a black hole. For a chocolate bar, a woman breaks the bar and her apartment turns into a cacao forest in monsoon rain. For scented candles, a man prepares a room with candles and petals before a date.", stripLink:"Watch clip examples and see packages", navExamples:"Clip examples", navPackages:"Packages", navForm:"Brief form",
  stripExamples:["For an energy drink, an athlete in a spacesuit drinks the drink from an asteroid beside a black hole.","For a chocolate bar, a woman breaks the bar and her apartment turns into a cacao forest in monsoon rain.","For scented candles, a man prepares a room with candles and petals before a date."],
  paidLead:"This page gives you structure because structure makes the order clear. The brief gives you hooks, scenes, text and a call to action. A paid clip adds an original idea created for your brand.",
  paidExamples:[
@@ -209,7 +214,7 @@ ua:{
  variant:"Спробувати іншу структуру",
  honest:"Ви отримуєте готову структуру брифу за хвилину, бо сторінка поєднує перевірені структури ніші по-різному для кожного товару. Режисер створює оригінальну ідею кліпа під ваш бренд, а ця сторінка показує вам приклади.",
  paidTitle:"Що додає платний кліп",
- stripTitle:"Режисер створює концепт для вашого бренду. Для енергетичного напою спортсмен у скафандрі п'є напій з астероїда біля чорної діри. Для шоколадної плитки жінка ламає плитку вдома і її квартира перетворюється на какао-ліс у мусонний дощ. Для ароматичних свічок чоловік готує кімнату свічками і пелюстками перед побаченням.", stripLink:"Дивитись приклади кліпів і пакети",
+ stripTitle:"Режисер створює концепт для вашого бренду. Для енергетичного напою спортсмен у скафандрі п'є напій з астероїда біля чорної діри. Для шоколадної плитки жінка ламає плитку вдома і її квартира перетворюється на какао-ліс у мусонний дощ. Для ароматичних свічок чоловік готує кімнату свічками і пелюстками перед побаченням.", stripLink:"Дивитись приклади кліпів і пакети", navExamples:"Приклади кліпів", navPackages:"Пакети", navForm:"Форма брифу",
  stripExamples:["Для енергетичного напою спортсмен у скафандрі п'є напій з астероїда біля чорної діри.","Для шоколадної плитки жінка ламає плитку вдома і її квартира перетворюється на какао-ліс у мусонний дощ.","Для ароматичних свічок чоловік готує кімнату свічками і пелюстками перед побаченням."],
  paidLead:"Ця сторінка дає вам структуру, бо структура робить замовлення зрозумілим. Бриф дає вам гачки, сцени, текст і заклик до дії. Платний кліп додає оригінальну ідею, створену під ваш бренд.",
  paidExamples:[
@@ -292,7 +297,7 @@ pl:{
  variant:"Wypróbuj inną strukturę",
  honest:"Otrzymujesz gotową strukturę briefu w minutę, bo strona łączy sprawdzone struktury niszy inaczej dla każdego produktu. Reżyser tworzy oryginalny pomysł klipu dla Twojej marki, a ta strona pokazuje Ci przykłady.",
  paidTitle:"Co dodaje płatny klip",
- stripTitle:"Reżyser tworzy koncept dla twojej marki. Dla napoju energetycznego sportowiec w skafandrze pije napój z asteroidy przy czarnej dziurze. Dla tabliczki czekolady kobieta łamie tabliczkę w domu i jej mieszkanie zamienia się w las kakaowy w monsunowym deszczu. Dla świec zapachowych mężczyzna przygotowuje pokój świecami i płatkami przed randką.", stripLink:"Zobacz przykłady klipów i pakiety",
+ stripTitle:"Reżyser tworzy koncept dla twojej marki. Dla napoju energetycznego sportowiec w skafandrze pije napój z asteroidy przy czarnej dziurze. Dla tabliczki czekolady kobieta łamie tabliczkę w domu i jej mieszkanie zamienia się w las kakaowy w monsunowym deszczu. Dla świec zapachowych mężczyzna przygotowuje pokój świecami i płatkami przed randką.", stripLink:"Zobacz przykłady klipów i pakiety", navExamples:"Przykłady klipów", navPackages:"Pakiety", navForm:"Formularz briefu",
  stripExamples:["Dla napoju energetycznego sportowiec w skafandrze pije napój z asteroidy przy czarnej dziurze.","Dla tabliczki czekolady kobieta łamie tabliczkę w domu i jej mieszkanie zamienia się w las kakaowy w monsunowym deszczu.","Dla świec zapachowych mężczyzna przygotowuje pokój świecami i płatkami przed randką."],
  paidLead:"Ta strona daje Ci strukturę, bo struktura porządkuje zamówienie. Brief daje Ci hooki, sceny, tekst i wezwanie do działania. Płatny klip dodaje oryginalny pomysł stworzony dla Twojej marki.",
  paidExamples:[
@@ -755,6 +760,7 @@ function applyLang(){
     for (const x of items){ const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); } };
   fillList("out-paid-examples", t.paidExamples); fillList("out-process", t.process);
   $("t-strip-title").textContent = t.stripTitle; $("t-strip-link").textContent = t.stripLink;
+  $("t-nav-examples").textContent = t.navExamples; $("t-nav-packages").textContent = t.navPackages; $("t-nav-form").textContent = t.navForm;
   $("t-l-product").textContent = t.lProduct; $("t-l-platform").textContent = t.lPlatform;
   $("t-l-lang").textContent = t.lLang; $("b-generate").textContent = t.generate;
   $("t-note").textContent = t.note; $("t-honest").textContent = t.honest;
