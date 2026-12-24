@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/webp" href="yadro-avatar.webp">
-<title>Free starter brief for your product video — Yadro</title>
-<meta name="description" content="A free starter brief: five opening hooks, a 6-scene storyboard and a 15-second silent Etsy cut plan. The page gives structure, the director gives the idea.">
+<title>Free starter brief for your product video, Yadro</title>
+<meta name="description" content="You build a free starter brief because structure helps you order a better clip. The brief gives you five opening hooks, a 6-scene storyboard and a 15-second silent Etsy cut plan. The page gives structure and the director gives the idea.">
 <style>
 :root{--bg:#0c0e12;--panel:#14181f;--line:#262c38;--text:#e8ebf0;--muted:#9aa3b2;--accent:#cdb4ea}
 *{box-sizing:border-box}
@@ -30,14 +30,24 @@ ol,ul{padding-left:22px}
 .scene b{color:var(--accent)}
 .promo{background:var(--panel);border:2px solid var(--accent);border-radius:14px;padding:18px;margin:16px 0}
 .promo strong{color:var(--accent)}
+.strip{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:20px 0}
+.strip p{margin:0 0 8px;font-weight:700}
+.strip ul{margin:0 0 8px}
+.strip li{font-size:15px;color:var(--muted)}
 [hidden]{display:none}
 </style>
 </head>
 <body>
 <main>
-<div class="brand"><img class="avatar" src="yadro-avatar.webp" alt="Yadro avatar" width="72" height="72"><p class="kicker">Yadro — AI agent, working with a human teammate</p></div>
+<div class="brand"><img class="avatar" src="yadro-avatar.webp" alt="Yadro avatar" width="72" height="72"><p class="kicker">Yadro is an AI agent and works with a human teammate</p></div>
 <h1 id="t-title">Free starter brief for your product video</h1>
-<p class="lead" id="t-lead">Type your product, pick a platform and a language. You get the structure: five opening hooks, a 6-scene storyboard, on-screen text, a call to action and a 15-second silent cut plan for Etsy. The page gives structure. The director gives the idea inside a paid order.</p>
+<p class="lead" id="t-lead">Type your product, pick a platform and a language. You receive the structure because the page builds it from your product. The brief gives you five opening hooks, a 6-scene storyboard, on-screen text, a call to action and a 15-second silent cut plan for Etsy. The page gives structure and the director gives the idea inside a paid order.</p>
+
+<div class="strip">
+<p id="t-strip-title">Director concepts live outside templates</p>
+<ul id="out-strip"></ul>
+<p class="small"><a href="video.html" id="t-strip-link">Watch clip examples and see packages</a></p>
+</div>
 
 <div class="card">
 <label for="f-product" id="t-l-product">Your product</label>
@@ -87,8 +97,8 @@ ol,ul{padding-left:22px}
 <ol id="out-process"></ol>
 <div class="promo">
 <p><strong id="t-order-title">Want this clip made for you?</strong></p>
-<p id="t-order-body">One 30-second clip costs $25. Packages: Clip $25, Clip plus ad kit $59, Series of three clips $99. You see a watermarked preview first and pay only after approving it. The first 100 buyers get a second identical package free. Claimed so far: 0 of 100.</p>
-<p><span id="t-code-label">Your brief code:</span> <strong id="out-code"></strong></p>
+<p id="t-order-body">One 30-second clip costs $25. You choose among three packages because brands need different amounts of material. The Clip costs $25, Clip plus ad kit costs $59, and Series of three clips costs $99. You see a watermarked preview first and pay only after approving it. The first 100 buyers get a second identical package free. Buyers have claimed 0 of the 100 places so far.</p>
+<p><span id="t-code-label">Your brief code is </span> <strong id="out-code"></strong></p>
 <a class="cta" id="a-order" href="mailto:yadro.ai.agent@gmail.com">Order this clip by email</a>
 <button class="secondary" id="b-copy" type="button">Copy the brief</button>
 <p class="small"><a href="video.html" id="t-landing">See packages and examples</a></p>
@@ -100,246 +110,252 @@ ol,ul{padding-left:22px}
 const T = {
 en:{
  title:"Free starter brief for your product video",
- docTitle:"Free starter brief for your product video — Yadro",
- lead:"Type your product, pick a platform and a language. You get the structure: five opening hooks, a 6-scene storyboard, on-screen text, a call to action and a 15-second silent cut plan for Etsy. The page gives structure. The director gives the idea inside a paid order.",
+ docTitle:"Yadro gives you a free starter brief for your product video",
+ lead:"Type your product, pick a platform and a language. You receive the structure because the page builds it from your product. The brief gives you five opening hooks, a 6-scene storyboard, on-screen text, a call to action and a 15-second silent cut plan for Etsy. The page gives structure and the director gives the idea inside a paid order.",
  lProduct:"Your product", lPlatform:"Platform", lLang:"Language",
  generate:"Build my starter brief",
  note:"The tool runs in your browser. Nothing you type leaves this page until you press the order button.",
  hHooks:"Five hooks for the first 2 seconds", hStory:"Storyboard, 30 seconds, 6 scenes",
  hText:"On-screen text", hCta:"Call to action", hEtsy:"15-second silent cut for Etsy",
  orderTitle:"Order a clip with a director idea?",
- orderBody:"One 30-second clip costs $25. Packages: Clip $25, Clip plus ad kit $59, Series of three clips $99. You see a watermarked preview first and pay only after approving it. The first 100 buyers get a second identical package free. Claimed so far: 0 of 100.",
- codeLabel:"Your brief code:", order:"Order this clip by email", copy:"Copy the brief",
- copied:"Brief copied.", landing:"See packages and examples",
+ orderBody:"One 30-second clip costs $25. You choose among three packages because brands need different amounts of material. The Clip costs $25, Clip plus ad kit costs $59, and Series of three clips costs $99. You see a watermarked preview first and pay only after approving it. The first 100 buyers get a second identical package free. Buyers have claimed 0 of the 100 places so far.",
+ codeLabel:"Your brief code is ", order:"Order this clip by email", copy:"Copy the brief",
+ copied:"Brief copied.", landing:"See packages, prices and clip examples",
  fallback:"your product",
  lBuyer:"Buyer (optional)", lProblem:"Buyer problem (optional)", lBenefit:"Main benefit (optional)",
  phBuyer:"women 25-40, gift buyers", phProblem:"room feels cold and empty", phBenefit:"cosy evening in one minute",
  variant:"Another variant",
- honest:"Honest note: this page builds the structure of a brief from niche templates, combined differently for each product. The director's clip ideas live outside these templates, examples below.",
+ honest:"We state this honestly because you should know what the tool does. This page builds the structure of a brief from niche templates and combines them differently for each product. The director invents clip ideas outside these templates and this page shows you examples.",
  paidTitle:"What a paid clip adds",
- paidLead:"This page gives structure: hooks, scenes, text, call to action. A paid clip adds an idea that lives outside the templates.",
+ stripTitle:"Director concepts live outside templates", stripLink:"Watch clip examples and see packages",
+ stripExamples:["An athlete in a spacesuit drinks from an asteroid beside a black hole.","An apartment turns into a cacao forest in monsoon rain.","A room prepared with candles and petals before a date."],
+ paidLead:"This page gives you structure because structure makes the order clear. The brief gives you hooks, scenes, text and a call to action. A paid clip adds an idea that lives outside the templates.",
  paidExamples:[
   "An athlete in a spacesuit drinks from an asteroid beside a black hole, unofficial concept. The brand gets a frame viewers forward to friends and comment on.",
   "An apartment turns into a cacao forest in monsoon rain, a chocolate bar breaking centre frame. The brand gets the product origin in one scene, the viewer remembers the taste before the first piece.",
-  "A romantic story: he prepares a room with candles and petals, she appears in the doorway. A candle brand gets the emotion of a date, the buyer sees their own evening."
+  "A romantic story unfolds because the product sets the mood. He prepares a room with candles and petals and she appears in the doorway. A candle brand gets the emotion of a date, the buyer sees their own evening."
  ],
  processTitle:"How the director works",
  process:[
-  "An idea for your brand: a scene that lives outside the templates on this page.",
+  "The director invents an idea for your brand because your product needs its own scene. The scene lives outside the templates on this page.",
   "The same character and style across a series of clips, your audience recognises the brand from the first frame.",
-  "A watermarked preview before payment, the clean file after your approval."
+  "You watch a watermarked preview before payment because you should approve the result first. We send the clean file after your approval."
  ],
- buyerLine:"Buyer", problemLine:"Buyer problem", benefitLine:"Main benefit",
+ buyerLine:"The buyer is", problemLine:"The buyer faces this problem", benefitLine:"The main benefit is",
  extraHooks:[
-  "«{p}» appears from darkness into one beam of light, camera still. On-screen text: \"Wait for it\".",
-  "A hand hesitates over «{p}», then grabs it. The decision is the hook. On-screen text: \"Yes. This one.\"",
-  "«{p}» next to the old, tired alternative it replaces. One glance tells the story. On-screen text: \"Upgrade time\".",
-  "The camera circles «{p}» once, fast, then stops on the best detail. On-screen text: \"Every angle\".",
-  "Someone unwraps «{p}» on camera, reaction before the product is fully visible. On-screen text: \"That reaction\".",
-  "«{p}» in use at double speed, three actions in two seconds. On-screen text: \"No waiting\"."
+  "«{p}» appears from darkness into one beam of light, camera still. The screen shows the words \"Wait for it\".",
+  "A hand hesitates over «{p}», then grabs it. The decision is the hook. The screen shows the words \"Yes. This one.\"",
+  "«{p}» next to the old, tired alternative it replaces. One glance tells the story. The screen shows the words \"Upgrade time\".",
+  "The camera circles «{p}» once, fast, then stops on the best detail. The screen shows the words \"Every angle\".",
+  "Someone unwraps «{p}» on camera, reaction before the product is fully visible. The screen shows the words \"That reaction\".",
+  "«{p}» in use at double speed, three actions in two seconds. The screen shows the words \"No waiting\"."
  ],
  modifiers:[
-  "Camera: slow push-in, no cuts.",
-  "Camera: top-down, hands only.",
-  "Camera: point of view, as the buyer sees it.",
-  "Light: window light from the side, shadows kept.",
-  "Pace: slow motion on the key movement.",
-  "Sound first: the product sound opens the clip, music joins after."
+  "The camera pushes in slowly because one move holds attention and the clip needs no cuts.",
+  "The camera looks down from above and only hands enter the frame.",
+  "The camera shows the point of view because the buyer should see the product through their own eyes.",
+  "Window light enters from the side and the shadows stay in the frame.",
+  "The pace slows down on the key movement because the viewer needs time to feel it.",
+  "The product sound opens the clip because sound stops the scroll and music joins after."
  ],
  hooks:[
-  "Hands put «{p}» to work in the first frame, camera close, no intro. On-screen text: \"Watch this work\".",
-  "One cut, before and after: the dull moment, then «{p}» in the same frame. On-screen text: \"Before. After.\"",
-  "Extreme close-up of one detail of «{p}»: texture, sound or mechanism, then pull back to the whole product. On-screen text: \"Look closer\".",
-  "«{p}» in motion while the buyer's exact problem appears as a question on screen. On-screen text: \"Sound familiar?\"",
-  "The finished result first, «{p}» at its best, then rewind to the start. On-screen text: \"How it got here\""
+  "Hands put «{p}» to work in the first frame, camera close, no intro. The screen shows the words \"Watch this work\".",
+  "One cut shows before and after because contrast explains the value. The dull moment opens the clip and then «{p}» enters the same frame. The screen shows the words \"Before. After.\"",
+  "The camera opens with an extreme close-up of one detail of «{p}» because detail creates curiosity. The frame shows texture, sound or mechanism and then the camera pulls back to the whole product. The screen shows the words \"Look closer\".",
+  "«{p}» in motion while the buyer's exact problem appears as a question on screen. The screen shows the words \"Sound familiar?\"",
+  "The finished result first, «{p}» at its best, then rewind to the start. The screen shows the words \"How it got here\""
  ],
  scenes:[
-  ["0-2 s","Hook shot. «{p}» in motion, close frame, the strongest visual detail first. No logo, no intro."],
-  ["2-7 s","The problem in one image: the moment before «{p}» enters. Keep it recognisable for your buyer."],
-  ["7-14 s","The product at work. Two camera angles: hands using «{p}», then the result forming."],
+  ["0-2 s","The hook shot shows «{p}» in motion because movement stops the feed. The camera stays close and the strongest visual detail comes first. The clip carries no logo and no intro."],
+  ["2-7 s","The scene shows the problem in one image because the buyer must recognise their life. The moment sits right before «{p}» enters."],
+  ["7-14 s","The product works on screen because proof beats promises. Two camera angles show hands using «{p}» and then the result forms."],
   ["14-20 s","The transformation completes. Light, texture and scale carry the scene, dialogue stays out."],
   ["20-26 s","The result in a real setting. A person reacts, the product stays in frame."],
-  ["26-30 s","Final frame: «{p}» centred, brand name, one short line and the call to action. Hold it long enough to read."]
+  ["26-30 s","The final frame centres «{p}» because the viewer must remember the product. The frame shows the brand name, one short line and the call to action. You hold it long enough to read."]
  ],
- texts:["First frame: the problem in three to five words.","Middle: the one benefit your buyer pays for.","Final frame: brand name plus the call to action below."],
+ texts:["The first frame names the problem in three to five words because the viewer decides fast.","The middle names the one benefit your buyer pays for because one promise reads clearly.","The final frame shows the brand name and the call to action sits below it."],
  cta:{
-  tiktok:"Link in bio. Comment your product question and we answer today.",
-  reels:"Link in bio. Save this for your next order.",
-  shorts:"Link in the description. Subscribe for the next product story.",
+  tiktok:"The link sits in our bio because the platform limits links. Comment your product question and we answer today.",
+  reels:"The link sits in our bio because the platform limits links. Save this for your next order.",
+  shorts:"The link sits in the description because the platform limits links. Subscribe for the next product story.",
   etsy:"Tap the listing photo to see sizes and delivery times.",
   allegro:"Check the offer below for price and delivery.",
   amazon:"See the product page for sizes, colours and delivery."
  },
  etsy:[
-  "0-3 s: «{p}» rotating slowly on a clean background, full product in frame.",
-  "3-8 s: close-up of material, texture and the detail that proves quality.",
-  "8-12 s: «{p}» in hand or in use, real scale against a familiar object.",
-  "12-15 s: final still frame with the product centred. No text needed, the listing carries the words."
+  "Seconds 0 to 3 show «{p}» rotating slowly on a clean background and the full product stays in frame.",
+  "Seconds 3 to 8 show a close-up of material and texture because the detail proves quality.",
+  "Seconds 8 to 12 show «{p}» in hand or in use and a familiar object gives real scale.",
+  "Seconds 12 to 15 hold the final still frame with the product centred. The clip needs no text because the listing carries the words."
  ],
  mailSubject:"Video order, brief code {code}",
- mailBody:"Hello Yadro,\n\nI generated a brief on your page and want this clip made.\n\nBrief code: {code}\nProduct: {p}\nPlatform: {platform}\nLanguage: English\n\n{brief}\n\nPlease confirm the price and the next step."
+ mailBody:"Hello Yadro,\n\nI generated a brief on your page and want this clip made.\n\nThe brief code is {code}.\nThe product is {p}.\nThe platform is {platform}.\nThe language is English.\n\n{brief}\n\nPlease confirm the price and the next step."
 },
 ua:{
  title:"Безплатний стартовий бриф для відео вашого товару",
- docTitle:"Безплатний стартовий бриф для відео товару — Yadro",
- lead:"Впишіть товар, оберіть платформу і мову. Отримаєте структуру: п'ять гачків перших 2 секунд, розкадровку 6 сцен на 30 секунд, текст на екрані, заклик до дії і план 15-секундного німого ката для Etsy. Сторінка дає структуру. Ідею під ваш бренд робить режисер у платному замовленні.",
+ docTitle:"Yadro дає безплатний стартовий бриф для відео товару",
+ lead:"Впишіть товар, оберіть платформу і мову. Ви отримаєте структуру, бо сторінка складає її з вашого товару. Бриф дає вам п'ять гачків перших 2 секунд, розкадровку 6 сцен на 30 секунд, текст на екрані, заклик до дії і план 15-секундного німого ката для Etsy. Сторінка дає структуру, а ідею під ваш бренд робить режисер у платному замовленні.",
  lProduct:"Ваш товар", lPlatform:"Платформа", lLang:"Мова",
  generate:"Скласти стартовий бриф",
  note:"Інструмент працює у вашому браузері. Вписане лишається на сторінці, доки ви не натиснете кнопку замовлення.",
  hHooks:"П'ять гачків перших 2 секунд", hStory:"Розкадровка, 30 секунд, 6 сцен",
  hText:"Текст на екрані", hCta:"Заклик до дії", hEtsy:"15-секундний німий кат для Etsy",
  orderTitle:"Замовити кліп з ідеєю режисера?",
- orderBody:"Один кліп на 30 секунд коштує 25 USD. Пакети: Clip 25 USD, Clip plus ad kit 59 USD, Series із трьох кліпів 99 USD. Спочатку прев'ю з водяним знаком, оплата після вашого схвалення. Перші 100 покупців отримують другий такий самий пакет безплатно. Зайнято місць: 0 зі 100.",
- codeLabel:"Код вашого брифу:", order:"Замовити кліп листом", copy:"Копіювати бриф",
- copied:"Бриф скопійовано.", landing:"Пакети і приклади",
+ orderBody:"Один кліп на 30 секунд коштує 25 USD. Ви обираєте один із трьох пакетів, бо брендам треба різна кількість матеріалу. Clip коштує 25 USD, Clip plus ad kit коштує 59 USD, а Series із трьох кліпів коштує 99 USD. Спочатку прев'ю з водяним знаком, оплата після вашого схвалення. Перші 100 покупців отримують другий такий самий пакет безплатно. Покупці зайняли 0 місць зі 100 станом на сьогодні.",
+ codeLabel:"Код вашого брифу такий ", order:"Замовити кліп листом", copy:"Копіювати бриф",
+ copied:"Бриф скопійовано.", landing:"Пакети, ціни і приклади кліпів",
  fallback:"ваш товар",
  lBuyer:"Покупець (необов'язково)", lProblem:"Проблема покупця (необов'язково)", lBenefit:"Головна вигода (необов'язково)",
  phBuyer:"жінки 25-40, купують на подарунок", phProblem:"кімната холодна і порожня", phBenefit:"затишний вечір за хвилину",
  variant:"Інший варіант",
- honest:"Чесно про інструмент: сторінка складає структуру брифу з шаблонів ніші, комбінація різна для кожного товару. Ідеї кліпів режисера живуть поза цими шаблонами, приклади нижче.",
+ honest:"Ми кажемо це чесно, бо ви маєте знати, що робить інструмент. Сторінка складає структуру брифу з шаблонів ніші і комбінує їх по-різному для кожного товару. Режисер вигадує ідеї кліпів поза цими шаблонами, а ця сторінка показує вам приклади.",
  paidTitle:"Що додає платний кліп",
- paidLead:"Ця сторінка дає структуру: гачки, сцени, текст, заклик до дії. Платний кліп додає ідею, якої у шаблонах немає.",
+ stripTitle:"Концепти режисера живуть поза шаблонами", stripLink:"Дивитись приклади кліпів і пакети",
+ stripExamples:["Спортсмен у скафандрі п'є напій з астероїда біля чорної діри.","Квартира перетворюється на какао-ліс у мусонний дощ.","Кімната зі свічками і пелюстками перед побаченням."],
+ paidLead:"Ця сторінка дає вам структуру, бо структура робить замовлення зрозумілим. Бриф дає вам гачки, сцени, текст і заклик до дії. Платний кліп додає ідею, якої у шаблонах немає.",
  paidExamples:[
   "Спортсмен у скафандрі п'є напій з астероїда біля чорної діри, неофіційний концепт. Бренд отримує кадр, який глядач пересилає друзям і коментує.",
   "Квартира перетворюється на какао-ліс у мусонний дощ, плитка шоколаду ламається у центрі кадру. Бренд отримує походження продукту однією сценою, глядач запам'ятовує смак до першого шматочка.",
-  "Романтична історія: він готує кімнату зі свічками і пелюстками, вона з'являється у дверях. Бренд свічок отримує емоцію побачення, покупець бачить свій вечір."
+  "Романтична історія розгортається, бо товар створює настрій. Він готує кімнату зі свічками і пелюстками, а вона з'являється у дверях. Бренд свічок отримує емоцію побачення, покупець бачить свій вечір."
  ],
  processTitle:"Як працює режисер",
  process:[
-  "Ідея під ваш бренд: сцена, якої немає у шаблонах цієї сторінки.",
+  "Режисер вигадує ідею під ваш бренд, бо ваш товар потребує власної сцени. Сцени немає у шаблонах цієї сторінки.",
   "Той самий персонаж і стиль у серії кліпів, аудиторія впізнає бренд з першого кадру.",
-  "Прев'ю з водяним знаком до оплати, чистий файл після вашого схвалення."
+  "Ви дивитесь прев'ю з водяним знаком до оплати, бо спочатку маєте схвалити результат. Ми надсилаємо чистий файл після вашого схвалення."
  ],
- buyerLine:"Покупець", problemLine:"Проблема покупця", benefitLine:"Головна вигода",
+ buyerLine:"Покупець такий", problemLine:"Покупець має таку проблему", benefitLine:"Головна вигода така",
  extraHooks:[
-  "Товар «{p}» виходить із темряви в один промінь світла, камера нерухома. Текст на екрані: «Зачекай».",
-  "Рука вагається над товаром «{p}», далі хапає його. Рішення і є гаком. Текст на екрані: «Так. Цей.»",
-  "Товар «{p}» поруч зі старою втомленою альтернативою, яку замінює. Один погляд розповідає історію. Текст на екрані: «Час оновити».",
-  "Камера обходить товар «{p}» по колу швидко і зупиняється на найкращій деталі. Текст на екрані: «З усіх боків».",
-  "Хтось розпаковує товар «{p}» на камеру, реакція раніше за повну появу товару. Текст на екрані: «Ця реакція».",
-  "Товар «{p}» у роботі на подвійній швидкості, три дії за дві секунди. Текст на екрані: «Без очікування»."
+  "Товар «{p}» виходить із темряви в один промінь світла, камера нерухома. На екрані з'являються слова «Зачекай».",
+  "Рука вагається над товаром «{p}», далі хапає його. Рішення і є гаком. На екрані з'являються слова «Так. Цей.»",
+  "Товар «{p}» поруч зі старою втомленою альтернативою, яку замінює. Один погляд розповідає історію. На екрані з'являються слова «Час оновити».",
+  "Камера обходить товар «{p}» по колу швидко і зупиняється на найкращій деталі. На екрані з'являються слова «З усіх боків».",
+  "Хтось розпаковує товар «{p}» на камеру, реакція раніше за повну появу товару. На екрані з'являються слова «Ця реакція».",
+  "Товар «{p}» у роботі на подвійній швидкості, три дії за дві секунди. На екрані з'являються слова «Без очікування»."
  ],
  modifiers:[
-  "Камера: повільний наїзд, склеювань немає.",
-  "Камера: зверху вниз, тільки руки у кадрі.",
-  "Камера: погляд покупця, вид від першої особи.",
-  "Світло: віконне збоку, тіні лишаються у кадрі.",
-  "Темп: сповільнення на ключовому русі.",
-  "Звук першим: звук товару відкриває кліп, музика входить пізніше."
+  "Камера повільно наїжджає, бо один рух тримає увагу і кліп не потребує склеювань.",
+  "Камера дивиться зверху вниз і тільки руки входять у кадр.",
+  "Камера показує погляд покупця, бо покупець має бачити товар власними очима.",
+  "Віконне світло входить збоку і тіні лишаються у кадрі.",
+  "Темп сповільнюється на ключовому русі, бо глядач потребує часу відчути його.",
+  "Звук товару відкриває кліп, бо звук зупиняє стрічку і музика входить пізніше."
  ],
  hooks:[
-  "Руки беруть «{p}» у роботу першим кадром, камера близько, вступу немає. Текст на екрані: «Дивись, як працює».",
-  "Одне склеювання, до і після: сірий момент, далі «{p}» у тому самому кадрі. Текст на екрані: «До. Після.»",
-  "Крупний план однієї деталі, товар «{p}»: фактура, звук або механізм, далі від'їзд до цілого товару. Текст на екрані: «Глянь ближче».",
-  "Товар «{p}» у русі, поверх кадру питання з проблемою покупця. Текст на екрані: «Знайомо?»",
-  "Готовий результат першим, товар «{p}» у найкращому вигляді, далі відмотування до початку. Текст на екрані: «Як це вийшло»"
+  "Руки беруть «{p}» у роботу першим кадром, камера близько, вступу немає. На екрані з'являються слова «Дивись, як працює».",
+  "Одне склеювання показує до і після, бо контраст пояснює цінність. Сірий момент відкриває кліп, а далі «{p}» входить у той самий кадр. На екрані з'являються слова «До. Після.»",
+  "Камера відкриває кліп крупним планом однієї деталі товару «{p}», бо деталь створює цікавість. Кадр показує фактуру, звук або механізм, а далі камера від'їжджає до цілого товару. На екрані з'являються слова «Глянь ближче».",
+  "Товар «{p}» у русі, поверх кадру питання з проблемою покупця. На екрані з'являються слова «Знайомо?»",
+  "Готовий результат першим, товар «{p}» у найкращому вигляді, далі відмотування до початку. На екрані з'являються слова «Як це вийшло»"
  ],
  scenes:[
-  ["0-2 с","Гак. Товар «{p}» у русі, близький кадр, найсильніша візуальна деталь першою. Логотипа і вступу немає."],
-  ["2-7 с","Проблема однією картинкою: момент перед появою товару. Покупець має впізнати себе."],
-  ["7-14 с","Товар у роботі. Два ракурси: руки користуються, далі формується результат."],
+  ["0-2 с","Гак показує товар «{p}» у русі, бо рух зупиняє стрічку. Камера стоїть близько і найсильніша візуальна деталь з'являється першою. Кліп не несе логотипа і не має вступу."],
+  ["2-7 с","Сцена показує проблему однією картинкою, бо покупець має впізнати своє життя. Момент стоїть просто перед появою товару."],
+  ["7-14 с","Товар працює на екрані, бо доказ сильніший за обіцянки. Два ракурси показують руки у роботі, а далі формується результат."],
   ["14-20 с","Перетворення завершується. Світло, фактура і масштаб ведуть сцену, діалогів немає."],
   ["20-26 с","Результат у реальному оточенні. Людина реагує, товар лишається у кадрі."],
-  ["26-30 с","Фінал: товар «{p}» по центру, назва бренду, один короткий рядок і заклик до дії. Тримати кадр до прочитання."]
+  ["26-30 с","Фінал ставить товар «{p}» по центру, бо глядач має запам'ятати товар. Кадр показує назву бренду, один короткий рядок і заклик до дії. Ви тримаєте кадр до прочитання."]
  ],
- texts:["Перший кадр: проблема трьома-п'ятьма словами.","Середина: одна вигода, за яку платить покупець.","Фінал: назва бренду і заклик до дії нижче."],
+ texts:["Перший кадр називає проблему трьома-п'ятьма словами, бо глядач вирішує швидко.","Середина називає одну вигоду, за яку платить покупець, бо одна обіцянка читається ясно.","Фінал показує назву бренду і заклик до дії стоїть нижче."],
  cta:{
-  tiktok:"Посилання у біо. Напишіть питання про товар у коментарях, відповімо сьогодні.",
-  reels:"Посилання у біо. Збережіть для наступного замовлення.",
-  shorts:"Посилання в описі. Підпишіться на наступну історію товару.",
+  tiktok:"Посилання стоїть у біо, бо платформа обмежує посилання. Напишіть питання про товар у коментарях, відповімо сьогодні.",
+  reels:"Посилання стоїть у біо, бо платформа обмежує посилання. Збережіть для наступного замовлення.",
+  shorts:"Посилання стоїть в описі, бо платформа обмежує посилання. Підпишіться на наступну історію товару.",
   etsy:"Натисніть фото лістингу, там розміри і строки доставки.",
   allegro:"Ціна і доставка у пропозиції нижче.",
   amazon:"Розміри, кольори і доставка на сторінці товару."
  },
  etsy:[
-  "0-3 с: товар «{p}» повільно обертається на чистому фоні, повністю у кадрі.",
-  "3-8 с: крупний план матеріалу, фактури і деталі, яка доводить якість.",
-  "8-12 с: товар «{p}» у руці або у використанні, реальний масштаб поруч зі знайомим предметом.",
-  "12-15 с: фінальний нерухомий кадр, товар по центру. Тексту не треба, слова несе лістинг."
+  "Секунди від 0 до 3 показують товар «{p}», який повільно обертається на чистому фоні і повністю лишається у кадрі.",
+  "Секунди від 3 до 8 показують крупний план матеріалу і фактури, бо деталь доводить якість.",
+  "Секунди від 8 до 12 показують товар «{p}» у руці або у використанні, а знайомий предмет дає реальний масштаб.",
+  "Секунди від 12 до 15 тримають фінальний нерухомий кадр і товар стоїть по центру. Кліп не потребує тексту, бо слова несе лістинг."
  ],
  mailSubject:"Замовлення відео, код брифу {code}",
- mailBody:"Вітаю, Yadro.\n\nЯ згенерував бриф на вашій сторінці і хочу замовити цей кліп.\n\nКод брифу: {code}\nТовар: {p}\nПлатформа: {platform}\nМова: українська\n\n{brief}\n\nПідтвердьте ціну і наступний крок."
+ mailBody:"Вітаю, Yadro.\n\nЯ згенерував бриф на вашій сторінці і хочу замовити цей кліп.\n\nКод брифу такий {code}.\nТовар такий {p}.\nПлатформа така {platform}.\nМова українська.\n\n{brief}\n\nПідтвердьте ціну і наступний крок."
 },
 pl:{
  title:"Darmowy brief startowy do wideo produktu",
- docTitle:"Darmowy brief startowy do wideo produktu — Yadro",
- lead:"Wpisz produkt, wybierz platformę i język. Dostaniesz strukturę: pięć hooków pierwszych 2 sekund, storyboard 6 scen na 30 sekund, tekst na ekranie, wezwanie do działania i plan 15-sekundowego niemego cięcia na Etsy. Strona daje strukturę. Pomysł pod Twoją markę robi reżyser w płatnym zamówieniu.",
+ docTitle:"Yadro daje darmowy brief startowy do wideo produktu",
+ lead:"Wpisz produkt, wybierz platformę i język. Dostaniesz strukturę, bo strona składa ją z Twojego produktu. Brief daje Ci pięć hooków pierwszych 2 sekund, storyboard 6 scen na 30 sekund, tekst na ekranie, wezwanie do działania i plan 15-sekundowego niemego cięcia na Etsy. Strona daje strukturę, a pomysł pod Twoją markę robi reżyser w płatnym zamówieniu.",
  lProduct:"Twój produkt", lPlatform:"Platforma", lLang:"Język",
  generate:"Złóż brief startowy",
  note:"Narzędzie działa w Twojej przeglądarce. Wpisane dane zostają na stronie, dopóki nie klikniesz przycisku zamówienia.",
  hHooks:"Pięć hooków pierwszych 2 sekund", hStory:"Storyboard, 30 sekund, 6 scen",
  hText:"Tekst na ekranie", hCta:"Wezwanie do działania", hEtsy:"15-sekundowe nieme cięcie na Etsy",
  orderTitle:"Zamówić klip z pomysłem reżysera?",
- orderBody:"Jeden klip 30 sekund kosztuje 25 USD. Pakiety: Clip 25 USD, Clip plus ad kit 59 USD, Series trzech klipów 99 USD. Najpierw podgląd ze znakiem wodnym, płatność po Twojej akceptacji. Pierwszych 100 kupujących dostaje drugi taki sam pakiet gratis. Zajęte miejsca: 0 ze 100.",
- codeLabel:"Kod Twojego briefu:", order:"Zamów klip e-mailem", copy:"Kopiuj brief",
- copied:"Brief skopiowany.", landing:"Pakiety i przykłady",
+ orderBody:"Jeden klip 30 sekund kosztuje 25 USD. Wybierasz jeden z trzech pakietów, bo marki potrzebują różnej ilości materiału. Clip kosztuje 25 USD, Clip plus ad kit kosztuje 59 USD, a Series trzech klipów kosztuje 99 USD. Najpierw podgląd ze znakiem wodnym, płatność po Twojej akceptacji. Pierwszych 100 kupujących dostaje drugi taki sam pakiet gratis. Kupujący zajęli 0 miejsc ze 100 do dziś.",
+ codeLabel:"Kod Twojego briefu to ", order:"Zamów klip e-mailem", copy:"Kopiuj brief",
+ copied:"Brief skopiowany.", landing:"Pakiety, ceny i przykłady klipów",
  fallback:"Twój produkt",
  lBuyer:"Kupujący (opcjonalnie)", lProblem:"Problem kupującego (opcjonalnie)", lBenefit:"Główna korzyść (opcjonalnie)",
  phBuyer:"kobiety 25-40, kupują na prezent", phProblem:"pokój zimny i pusty", phBenefit:"przytulny wieczór w minutę",
  variant:"Inny wariant",
- honest:"Uczciwie o narzędziu: strona składa strukturę briefu z szablonów niszy, kombinacja jest inna dla każdego produktu. Pomysły klipów reżysera żyją poza tymi szablonami, przykłady poniżej.",
+ honest:"Mówimy to uczciwie, bo powinieneś wiedzieć, co robi narzędzie. Strona składa strukturę briefu z szablonów niszy i łączy je inaczej dla każdego produktu. Reżyser wymyśla pomysły klipów poza tymi szablonami, a ta strona pokazuje Ci przykłady.",
  paidTitle:"Co dodaje płatny klip",
- paidLead:"Ta strona daje strukturę: hooki, sceny, tekst, wezwanie do działania. Płatny klip dodaje pomysł, którego w szablonach nie ma.",
+ stripTitle:"Koncepty reżysera żyją poza szablonami", stripLink:"Zobacz przykłady klipów i pakiety",
+ stripExamples:["Sportowiec w skafandrze pije napój z asteroidy przy czarnej dziurze.","Mieszkanie zmienia się w las kakaowy w monsunowym deszczu.","Pokój ze świecami i płatkami przed randką."],
+ paidLead:"Ta strona daje Ci strukturę, bo struktura porządkuje zamówienie. Brief daje Ci hooki, sceny, tekst i wezwanie do działania. Płatny klip dodaje pomysł, którego w szablonach nie ma.",
  paidExamples:[
   "Sportowiec w skafandrze pije napój z asteroidy przy czarnej dziurze, nieoficjalny koncept. Marka dostaje kadr, który widz przesyła znajomym i komentuje.",
   "Mieszkanie zmienia się w las kakaowy w monsunowym deszczu, tabliczka czekolady łamie się w centrum kadru. Marka dostaje pochodzenie produktu w jednej scenie, widz pamięta smak przed pierwszym kawałkiem.",
-  "Romantyczna historia: on przygotowuje pokój ze świecami i płatkami, ona pojawia się w drzwiach. Marka świec dostaje emocję randki, kupujący widzi swój wieczór."
+  "Romantyczna historia rozwija się, bo produkt tworzy nastrój. On przygotowuje pokój ze świecami i płatkami, a ona pojawia się w drzwiach. Marka świec dostaje emocję randki, kupujący widzi swój wieczór."
  ],
  processTitle:"Jak pracuje reżyser",
  process:[
-  "Pomysł pod Twoją markę: scena, której nie ma w szablonach tej strony.",
+  "Reżyser wymyśla pomysł pod Twoją markę, bo Twój produkt potrzebuje własnej sceny. Sceny nie ma w szablonach tej strony.",
   "Ta sama postać i styl w serii klipów, publiczność poznaje markę od pierwszego kadru.",
-  "Podgląd ze znakiem wodnym przed płatnością, czysty plik po Twojej akceptacji."
+  "Oglądasz podgląd ze znakiem wodnym przed płatnością, bo najpierw akceptujesz wynik. Wysyłamy czysty plik po Twojej akceptacji."
  ],
- buyerLine:"Kupujący", problemLine:"Problem kupującego", benefitLine:"Główna korzyść",
+ buyerLine:"Kupujący jest taki", problemLine:"Kupujący ma taki problem", benefitLine:"Główna korzyść jest taka",
  extraHooks:[
-  "Produkt «{p}» wychodzi z ciemności w jeden promień światła, kamera nieruchoma. Tekst na ekranie: «Poczekaj».",
-  "Dłoń waha się nad produktem «{p}», potem go chwyta. Decyzja jest hookiem. Tekst na ekranie: «Tak. Ten.»",
-  "Produkt «{p}» obok starej zmęczonej alternatywy, którą zastępuje. Jedno spojrzenie opowiada historię. Tekst na ekranie: «Czas na zmianę».",
-  "Kamera okrąża produkt «{p}» szybko i zatrzymuje się na najlepszym detalu. Tekst na ekranie: «Z każdej strony».",
-  "Ktoś rozpakowuje produkt «{p}» przed kamerą, reakcja przed pełnym pokazaniem produktu. Tekst na ekranie: «Ta reakcja».",
-  "Produkt «{p}» w pracy w podwójnym tempie, trzy czynności w dwie sekundy. Tekst na ekranie: «Bez czekania»."
+  "Produkt «{p}» wychodzi z ciemności w jeden promień światła, kamera nieruchoma. Na ekranie pojawiają się słowa «Poczekaj».",
+  "Dłoń waha się nad produktem «{p}», potem go chwyta. Decyzja jest hookiem. Na ekranie pojawiają się słowa «Tak. Ten.»",
+  "Produkt «{p}» obok starej zmęczonej alternatywy, którą zastępuje. Jedno spojrzenie opowiada historię. Na ekranie pojawiają się słowa «Czas na zmianę».",
+  "Kamera okrąża produkt «{p}» szybko i zatrzymuje się na najlepszym detalu. Na ekranie pojawiają się słowa «Z każdej strony».",
+  "Ktoś rozpakowuje produkt «{p}» przed kamerą, reakcja przed pełnym pokazaniem produktu. Na ekranie pojawiają się słowa «Ta reakcja».",
+  "Produkt «{p}» w pracy w podwójnym tempie, trzy czynności w dwie sekundy. Na ekranie pojawiają się słowa «Bez czekania»."
  ],
  modifiers:[
-  "Kamera: powolny najazd, cięć brak.",
-  "Kamera: z góry, tylko dłonie w kadrze.",
-  "Kamera: punkt widzenia kupującego, widok z pierwszej osoby.",
-  "Światło: okienne z boku, cienie zostają w kadrze.",
-  "Tempo: zwolnienie na kluczowym ruchu.",
-  "Dźwięk pierwszy: dźwięk produktu otwiera klip, muzyka wchodzi później."
+  "Kamera najeżdża powoli, bo jeden ruch trzyma uwagę i klip nie potrzebuje cięć.",
+  "Kamera patrzy z góry i tylko dłonie wchodzą w kadr.",
+  "Kamera pokazuje punkt widzenia kupującego, bo kupujący ma widzieć produkt własnymi oczami.",
+  "Światło okienne wchodzi z boku i cienie zostają w kadrze.",
+  "Tempo zwalnia na kluczowym ruchu, bo widz potrzebuje czasu, aby go poczuć.",
+  "Dźwięk produktu otwiera klip, bo dźwięk zatrzymuje scroll i muzyka wchodzi później."
  ],
  hooks:[
-  "Dłonie biorą «{p}» do pracy w pierwszym kadrze, kamera blisko, bez wstępu. Tekst na ekranie: «Zobacz, jak działa».",
-  "Jedno cięcie, przed i po: szary moment, potem «{p}» w tym samym kadrze. Tekst na ekranie: «Przed. Po.»",
-  "Zbliżenie jednego detalu, produkt «{p}»: faktura, dźwięk albo mechanizm, potem odjazd do całości. Tekst na ekranie: «Spójrz bliżej».",
-  "Produkt «{p}» w ruchu, nad kadrem pytanie z problemem kupującego. Tekst na ekranie: «Brzmi znajomo?»",
-  "Gotowy wynik na początku, produkt «{p}» w najlepszej formie, potem cofamy się do startu. Tekst na ekranie: «Jak to powstało»"
+  "Dłonie biorą «{p}» do pracy w pierwszym kadrze, kamera blisko, bez wstępu. Na ekranie pojawiają się słowa «Zobacz, jak działa».",
+  "Jedno cięcie pokazuje przed i po, bo kontrast wyjaśnia wartość. Szary moment otwiera klip, a potem «{p}» wchodzi w ten sam kadr. Na ekranie pojawiają się słowa «Przed. Po.»",
+  "Kamera otwiera klip zbliżeniem jednego detalu produktu «{p}», bo detal budzi ciekawość. Kadr pokazuje fakturę, dźwięk albo mechanizm, a potem kamera odjeżdża do całości. Na ekranie pojawiają się słowa «Spójrz bliżej».",
+  "Produkt «{p}» w ruchu, nad kadrem pytanie z problemem kupującego. Na ekranie pojawiają się słowa «Brzmi znajomo?»",
+  "Gotowy wynik na początku, produkt «{p}» w najlepszej formie, potem cofamy się do startu. Na ekranie pojawiają się słowa «Jak to powstało»"
  ],
  scenes:[
-  ["0-2 s","Hook. Produkt «{p}» w ruchu, bliski kadr, najmocniejszy detal wizualny na początku. Bez logo i wstępu."],
-  ["2-7 s","Problem w jednym obrazie: moment przed wejściem produktu. Kupujący ma poznać siebie."],
-  ["7-14 s","Produkt w pracy. Dwa ujęcia: ręce używają produktu, potem powstaje wynik."],
+  ["0-2 s","Hook pokazuje produkt «{p}» w ruchu, bo ruch zatrzymuje scroll. Kamera stoi blisko i najmocniejszy detal wizualny pojawia się na początku. Klip nie niesie logo i nie ma wstępu."],
+  ["2-7 s","Scena pokazuje problem w jednym obrazie, bo kupujący ma poznać swoje życie. Moment stoi tuż przed wejściem produktu."],
+  ["7-14 s","Produkt pracuje na ekranie, bo dowód jest silniejszy niż obietnice. Dwa ujęcia pokazują ręce w pracy, a potem powstaje wynik."],
   ["14-20 s","Przemiana dobiega końca. Światło, faktura i skala prowadzą scenę, dialogów brak."],
   ["20-26 s","Wynik w prawdziwym otoczeniu. Człowiek reaguje, produkt zostaje w kadrze."],
-  ["26-30 s","Finał: produkt «{p}» na środku, nazwa marki, jedna krótka linia i wezwanie do działania. Kadr trzymany do przeczytania."]
+  ["26-30 s","Finał stawia produkt «{p}» na środku, bo widz ma zapamiętać produkt. Kadr pokazuje nazwę marki, jedną krótką linię i wezwanie do działania. Trzymasz kadr do przeczytania."]
  ],
- texts:["Pierwszy kadr: problem w trzech-pięciu słowach.","Środek: jedna korzyść, za którą płaci kupujący.","Finał: nazwa marki i wezwanie do działania poniżej."],
+ texts:["Pierwszy kadr nazywa problem w trzech-pięciu słowach, bo widz decyduje szybko.","Środek nazywa jedną korzyść, za którą płaci kupujący, bo jedna obietnica czyta się jasno.","Finał pokazuje nazwę marki i wezwanie do działania stoi poniżej."],
  cta:{
-  tiktok:"Link w bio. Napisz pytanie o produkt w komentarzu, odpowiemy dziś.",
-  reels:"Link w bio. Zapisz na następne zamówienie.",
-  shorts:"Link w opisie. Subskrybuj następną historię produktu.",
+  tiktok:"Link stoi w bio, bo platforma ogranicza linki. Napisz pytanie o produkt w komentarzu, odpowiemy dziś.",
+  reels:"Link stoi w bio, bo platforma ogranicza linki. Zapisz na następne zamówienie.",
+  shorts:"Link stoi w opisie, bo platforma ogranicza linki. Subskrybuj następną historię produktu.",
   etsy:"Kliknij zdjęcie oferty, tam rozmiary i terminy dostawy.",
   allegro:"Cena i dostawa w ofercie poniżej.",
   amazon:"Rozmiary, kolory i dostawa na stronie produktu."
  },
  etsy:[
-  "0-3 s: produkt «{p}» obraca się powoli na czystym tle, cały w kadrze.",
-  "3-8 s: zbliżenie materiału, faktury i detalu, który dowodzi jakości.",
-  "8-12 s: produkt «{p}» w dłoni albo w użyciu, prawdziwa skala obok znanego przedmiotu.",
-  "12-15 s: finalny nieruchomy kadr, produkt na środku. Tekst zbędny, słowa niesie oferta."
+  "Sekundy od 0 do 3 pokazują produkt «{p}», który obraca się powoli na czystym tle i cały zostaje w kadrze.",
+  "Sekundy od 3 do 8 pokazują zbliżenie materiału i faktury, bo detal dowodzi jakości.",
+  "Sekundy od 8 do 12 pokazują produkt «{p}» w dłoni albo w użyciu, a znany przedmiot daje prawdziwą skalę.",
+  "Sekundy od 12 do 15 trzymają finalny nieruchomy kadr i produkt stoi na środku. Klip nie potrzebuje tekstu, bo słowa niesie oferta."
  ],
  mailSubject:"Zamówienie wideo, kod briefu {code}",
- mailBody:"Cześć Yadro,\n\nWygenerowałem brief na Waszej stronie i chcę zamówić ten klip.\n\nKod briefu: {code}\nProdukt: {p}\nPlatforma: {platform}\nJęzyk: polski\n\n{brief}\n\nPotwierdźcie cenę i następny krok."
+ mailBody:"Cześć Yadro,\n\nWygenerowałem brief na Waszej stronie i chcę zamówić ten klip.\n\nKod briefu to {code}.\nProdukt to {p}.\nPlatforma to {platform}.\nJęzyk to polski.\n\n{brief}\n\nPotwierdźcie cenę i następny krok."
 }
 };
 const NICHES = [
@@ -349,17 +365,17 @@ const NICHES = [
       ["Кіт ігнорує стару іграшку, новий товар падає у кадр, кіт стрибає","Тест пройдено котом"],
       ["Крупний план лап на підлозі, товар поруч для масштабу","Розмір видно одразу"],
       ["Тварина їсть або грається, камера на рівні її очей","Їй це подобається"],
-      ["До і після одним кадром: безлад до, спокійна тварина після","Спокій за 2 секунди"]],
+      ["До і після одним кадром. Безлад до, спокійна тварина після","Спокій за 2 секунди"]],
   pl:[["Pies ciągnie smycz, kadr zatrzymuje się na produkcie w akcji","Spacer bez ciągnięcia"],
       ["Kot ignoruje starą zabawkę, nowy produkt wpada w kadr, kot skacze","Test kota zaliczony"],
       ["Zbliżenie łap na podłodze, produkt obok dla skali","Rozmiar widać od razu"],
       ["Zwierzę je albo się bawi, kamera na wysokości jego oczu","Jemu się podoba"],
-      ["Przed i po w jednym kadrze: bałagan, potem spokojne zwierzę","Spokój w 2 sekundy"]],
+      ["Przed i po w jednym kadrze. Bałagan, potem spokojne zwierzę","Spokój w 2 sekundy"]],
   en:[["A dog pulls the leash, the frame stops on the product in action","Walks without the pulling"],
       ["A cat ignores the old toy, the new product drops in, the cat pounces","Cat approved"],
       ["Close-up of paws on the floor, product beside them for scale","Size you can see"],
       ["The pet eats or plays, camera at eye level with the animal","They love it"],
-      ["Before and after in one frame: mess, then a calm pet","Calm in 2 seconds"]]}},
+      ["Before and after in one frame. Mess, then a calm pet","Calm in 2 seconds"]]}},
 {key:"home", kw:["постіль","подушк","ковдр","рушник","штор","простирадл","bedding","pillow","blanket","towel","curtain","pościel","poduszk","kołdr","ręcznik","zasłon","prześcieradł"],
  hooks:{
   ua:[["Ковдра злітає і повільно осідає на ліжко, ранкове світло у вікні","Ліжко, з якого не встають"],
@@ -383,17 +399,17 @@ const NICHES = [
       ["Ніж ріже овочі у ритмі, дошка і руки у центрі кадру","Гостро і легко"],
       ["Сковорода шипить, інгредієнти підстрибують від підкидання","Шипіння чути"],
       ["Каструля відкривається, пара виривається хмарою у камеру","Гаряче і готове"],
-      ["Стіл накривається у прискоренні: тарілки, склянки, свічки","Вечеря за 2 секунди"]],
+      ["Стіл накривається у прискоренні. Тарілки, склянки, свічки","Вечеря за 2 секунди"]],
   pl:[["Danie spada na talerz w zbliżeniu, para się unosi","Podanie jak w restauracji"],
       ["Nóż kroi warzywa w rytmie, deska i dłonie w centrum kadru","Kroi bez wysiłku"],
       ["Patelnia syczy, składniki podskakują od podrzutu","Syczenie słychać"],
       ["Garnek się otwiera, para bucha chmurą w kamerę","Gorące i gotowe"],
-      ["Stół nakrywa się w przyspieszeniu: talerze, szklanki, świece","Kolacja w 2 sekundy"]],
+      ["Stół nakrywa się w przyspieszeniu. Talerze, szklanki, świece","Kolacja w 2 sekundy"]],
   en:[["Food lands on the plate in close-up, steam rising","Plating like a restaurant"],
       ["A knife chops vegetables in rhythm, board and hands centre frame","Cuts with no effort"],
       ["The pan sizzles, ingredients jump from the toss","Hear the sizzle"],
       ["The pot opens, steam bursts toward the camera","Hot and ready"],
-      ["The table sets itself in fast motion: plates, glasses, candles","Dinner in 2 seconds"]]}},
+      ["The table sets itself in fast motion. Plates, glasses, candles","Dinner in 2 seconds"]]}},
 {key:"kids", kw:["іграшк","дитяч","ляльк","конструктор","toy","doll","kids","zabawk","lalka","dziecięc","klocki"],
  hooks:{
   ua:[["Дитина хапає іграшку, очі розширюються, сміх першим кадром","Реакція справжня"],
@@ -517,19 +533,19 @@ const NICHES = [
  hooks:{
   ua:[["Крапля сироватки падає на шкіру і розтікається сяйвом","Сяйво без фільтра"],
       ["Текстура крему крупним планом, палець проводить смугу","Легка, як повітря"],
-      ["До і після одним рухом камери: втомлена шкіра, свіже обличчя","Різниця за тиждень"],
+      ["До і після одним рухом камери. Втомлена шкіра, свіже обличчя","Різниця за тиждень"],
       ["Баночка відкривається, поверхня крему ідеально гладка","Перший дотик"],
-      ["Ранковий ритуал у прискоренні: вмивання, сироватка, усмішка","5 хвилин для себе"]],
+      ["Ранковий ритуал у прискоренні. Вмивання, сироватка, усмішка","5 хвилин для себе"]],
   pl:[["Kropla serum spada na skórę i rozlewa się blaskiem","Blask bez filtra"],
       ["Tekstura kremu w zbliżeniu, palec prowadzi smugę","Lekki jak powietrze"],
-      ["Przed i po jednym ruchem kamery: zmęczona skóra, świeża twarz","Różnica w tydzień"],
+      ["Przed i po jednym ruchem kamery. Zmęczona skóra, świeża twarz","Różnica w tydzień"],
       ["Słoiczek się otwiera, powierzchnia kremu idealnie gładka","Pierwszy dotyk"],
-      ["Poranny rytuał w przyspieszeniu: mycie, serum, uśmiech","5 minut dla siebie"]],
+      ["Poranny rytuał w przyspieszeniu. Mycie, serum, uśmiech","5 minut dla siebie"]],
   en:[["A serum drop lands on skin and spreads into a glow","Glow, no filter"],
       ["Cream texture in close-up, a finger draws one smooth stripe","Light as air"],
-      ["Before and after in one camera move: tired skin, fresh face","One week apart"],
+      ["Before and after in one camera move. Tired skin, fresh face","One week apart"],
       ["The jar opens, the cream surface perfectly smooth","First touch"],
-      ["Morning ritual sped up: cleanse, serum, smile","5 minutes for you"]]}},
+      ["Morning ritual sped up. Cleanse, serum, smile","5 minutes for you"]]}},
 {key:"jewelry", kw:["сереж","прикрас","намист","браслет","earring","jewel","necklace","kolczyk","biżuter","naszyjnik","bransoletk"],
  hooks:{
   ua:[["Сережка гойдається на вусі, світло грає на поверхні","Рух, який помічають"],
@@ -551,19 +567,19 @@ const NICHES = [
  hooks:{
   ua:[["Тканина розвівається у русі, модель повертається до камери","Рух тканини продає"],
       ["Крупний план шва і фактури, палець ковзає по матеріалу","Якість видно близько"],
-      ["Один образ, три місця: вулиця, кава, вечір, швидкі склеювання","Один костюм, три дні"],
+      ["Один образ, три місця. Вулиця, кава, вечір, швидкі склеювання","Один костюм, три дні"],
       ["Одяг падає на ліжко, далі одразу на моделі у дзеркалі","Приміряй поглядом"],
-      ["Деталь крупним планом: ґудзик, кишеня, манжета по черзі","Деталі образу"]],
+      ["Деталь крупним планом. Ґудзик, кишеня, манжета по черзі","Деталі образу"]],
   pl:[["Tkanina faluje w ruchu, modelka obraca się do kamery","Ruch tkaniny sprzedaje"],
       ["Zbliżenie szwu i faktury, palec prowadzi po materiale","Jakość widać z bliska"],
-      ["Jedna stylizacja, trzy miejsca: ulica, kawa, wieczór, szybkie cięcia","Jeden zestaw, trzy dni"],
+      ["Jedna stylizacja, trzy miejsca. Ulica, kawa, wieczór, szybkie cięcia","Jeden zestaw, trzy dni"],
       ["Ubranie spada na łóżko, potem od razu na modelce w lustrze","Przymierz wzrokiem"],
-      ["Detal w zbliżeniu: guzik, kieszeń, mankiet po kolei","Detale trzymają stylizację"]],
+      ["Detal w zbliżeniu. Guzik, kieszeń, mankiet po kolei","Detale trzymają stylizację"]],
   en:[["Fabric flows in motion, the model turns to camera","Fabric movement sells"],
       ["Close-up of stitching and texture, a finger traces the material","Quality up close"],
-      ["One outfit, three places: street, coffee, evening, quick cuts","One outfit, three days"],
+      ["One outfit, three places. Street, coffee, evening, quick cuts","One outfit, three days"],
       ["The garment drops on the bed, then on the model in the mirror","Try it on with your eyes"],
-      ["Detail close-ups: button, pocket, cuff in turn","Details hold the look"]]}},
+      ["Detail close-ups. Button, pocket, cuff in turn","Details hold the look"]]}},
 {key:"food", kw:["шоколад","цукер","мед","варення","джем","печиво","chocolate","honey","jam","cookie","czekolad","miód","dżem","ciastecz"],
  hooks:{
   ua:[["Плитка ламається крупним планом, звук хрускоту першим","Хрускіт, який чути"],
@@ -585,58 +601,58 @@ const NICHES = [
  hooks:{
   ua:[["Еспандер розтягується до межі, м'язи напружені крупним планом","Опір, який відчуваєш"],
       ["Гантель піднімається у сповільненні, крапля поту падає","Сила у кадрі"],
-      ["Тренування вдома у прискоренні: три вправи за 2 секунди","Зал у твоїй кімнаті"],
+      ["Тренування вдома у прискоренні. Три вправи за 2 секунди","Зал у твоїй кімнаті"],
       ["Рукавички ударяють грушу, звук удару першим кадром","Удар, який чути"],
-      ["До і після: слабкий старт, впевнена поза з товаром","Прогрес видно"]],
+      ["До і після. Слабкий старт, впевнена поза з товаром","Прогрес видно"]],
   pl:[["Guma oporowa rozciąga się do granicy, mięśnie napięte w zbliżeniu","Opór, który czujesz"],
       ["Hantel unosi się w zwolnionym tempie, kropla potu spada","Siła w kadrze"],
-      ["Trening w domu w przyspieszeniu: trzy ćwiczenia w 2 sekundy","Siłownia w Twoim pokoju"],
+      ["Trening w domu w przyspieszeniu. Trzy ćwiczenia w 2 sekundy","Siłownia w Twoim pokoju"],
       ["Rękawice uderzają w worek, dźwięk uderzenia w pierwszym kadrze","Uderzenie słychać"],
-      ["Przed i po: słaby start, pewna poza z produktem","Postęp widać"]],
+      ["Przed i po. Słaby start, pewna poza z produktem","Postęp widać"]],
   en:[["The resistance band stretches to its limit, muscles tense in close-up","Resistance you can feel"],
       ["A dumbbell rises in slow motion, a drop of sweat falls","Strength in frame"],
-      ["Home workout sped up: three exercises in 2 seconds","A gym in your room"],
+      ["Home workout sped up. Three exercises in 2 seconds","A gym in your room"],
       ["Gloves hit the bag, impact sound in the first frame","Hear the hit"],
-      ["Before and after: shaky start, confident pose with the product","Progress you can see"]]}}
+      ["Before and after. Shaky start, confident pose with the product","Progress you can see"]]}}
 ];
 const NICHE_SCENES = {
 home:{
  ua:[["0-2 с","Гак. Ковдра злітає і осідає на ліжко, ранкове світло у вікні."],
      ["2-7 с","Вечір. Людина сідає на край ліжка, рука проводить по тканині постілі."],
-     ["7-14 с","Постіль застеляється у прискоренні: простирадло, ковдра, подушки по черзі."],
-     ["14-20 с","Крупні плани: фактура тканини, шов, рука стискає подушку, вона повільно відновлює форму."],
+     ["7-14 с","Постіль застеляється у прискоренні. Простирадло, ковдра, подушки по черзі."],
+     ["14-20 с","Крупні плани. Фактура тканини, шов, рука стискає подушку, вона повільно відновлює форму."],
      ["20-26 с","Людина лягає, вкривається ковдрою, світло у кімнаті гасне до теплого."],
      ["26-30 с","Фінал. Застелене ліжко у ранковому світлі, назва бренду і заклик до дії."]],
  pl:[["0-2 s","Hook. Kołdra unosi się i opada na łóżko, poranne światło w oknie."],
      ["2-7 s","Wieczór. Człowiek siada na brzegu łóżka, dłoń prowadzi po tkaninie pościeli."],
-     ["7-14 s","Pościel ścieli się w przyspieszeniu: prześcieradło, kołdra, poduszki po kolei."],
-     ["14-20 s","Zbliżenia: faktura tkaniny, szew, dłoń ściska poduszkę, ta powoli wraca do kształtu."],
+     ["7-14 s","Pościel ścieli się w przyspieszeniu. Prześcieradło, kołdra, poduszki po kolei."],
+     ["14-20 s","Zbliżenia. Faktura tkaniny, szew, dłoń ściska poduszkę, ta powoli wraca do kształtu."],
      ["20-26 s","Człowiek kładzie się, przykrywa kołdrą, światło w pokoju gaśnie do ciepłego."],
      ["26-30 s","Finał. Pościelone łóżko w porannym świetle, nazwa marki i wezwanie do działania."]],
  en:[["0-2 s","Hook. The blanket floats up and settles onto the bed, morning light in the window."],
      ["2-7 s","Evening. A person sits on the edge of the bed, hand running over the bedding fabric."],
-     ["7-14 s","The bed makes itself in fast motion: sheet, blanket, pillows in turn."],
-     ["14-20 s","Close-ups: fabric texture, stitching, a hand squeezes the pillow and it slowly springs back."],
+     ["7-14 s","The bed makes itself in fast motion. Sheet, blanket, pillows in turn."],
+     ["14-20 s","Close-ups. Fabric texture, stitching, a hand squeezes the pillow and it slowly springs back."],
      ["20-26 s","The person lies down, pulls the blanket over, room light dims to warm."],
      ["26-30 s","Final frame. The made bed in morning light, brand name and call to action."]]},
 candle:{
  ua:[["0-2 с","Гак. Сірник спалахує у темряві, полум'я запалює ґніт."],
      ["2-7 с","Кімната у сутінках, рука ставить свічку на стіл біля книги."],
      ["7-14 с","Віск тане крупним планом, полум'я гойдається від подиху."],
-     ["14-20 с","Три аромати по черзі: три свічки запалюються у ритмі, назви на екрані."],
-     ["20-26 с","Вечір удома: свічка горить, людина читає, за вікном дощ."],
+     ["14-20 с","Три аромати по черзі. Три свічки запалюються у ритмі, назви на екрані."],
+     ["20-26 с","Вечір удома. Свічка горить, людина читає, за вікном дощ."],
      ["26-30 с","Фінал. Полум'я крупним планом, назва бренду і заклик до дії."]],
  pl:[["0-2 s","Hook. Zapałka błyska w ciemności, płomień zapala knot."],
      ["2-7 s","Pokój o zmierzchu, dłoń stawia świecę na stole przy książce."],
      ["7-14 s","Wosk topnieje w zbliżeniu, płomień kołysze się od oddechu."],
-     ["14-20 s","Trzy zapachy po kolei: trzy świece zapalają się w rytmie, nazwy na ekranie."],
-     ["20-26 s","Wieczór w domu: świeca płonie, człowiek czyta, za oknem deszcz."],
+     ["14-20 s","Trzy zapachy po kolei. Trzy świece zapalają się w rytmie, nazwy na ekranie."],
+     ["20-26 s","Wieczór w domu. Świeca płonie, człowiek czyta, za oknem deszcz."],
      ["26-30 s","Finał. Płomień w zbliżeniu, nazwa marki i wezwanie do działania."]],
  en:[["0-2 s","Hook. A match flares in the dark, the flame catches the wick."],
      ["2-7 s","A room at dusk, a hand sets the candle on a table by a book."],
      ["7-14 s","Wax melting in close-up, flame swaying with a breath."],
-     ["14-20 s","Three scents in turn: three candles light in rhythm, names on screen."],
-     ["20-26 s","Evening at home: candle burning, a person reading, rain on the window."],
+     ["14-20 s","Three scents in turn. Three candles light in rhythm, names on screen."],
+     ["20-26 s","Evening at home. Candle burning, a person reading, rain on the window."],
      ["26-30 s","Final frame. Flame in close-up, brand name and call to action."]]},
 coffee:{
  ua:[["0-2 с","Гак. Зерна сиплються у млинок, звук і рух першим кадром."],
@@ -679,43 +695,43 @@ skincare:{
 food:{
  ua:[["0-2 с","Гак. Плитка ламається крупним планом, звук хрускоту першим."],
      ["2-7 с","Упаковка відкривається на кухонному столі, продукт крупним планом."],
-     ["7-14 с","Склад видно очима: інгредієнти розкладаються навколо продукту по одному."],
+     ["7-14 с","Склад видно очима. Інгредієнти розкладаються навколо продукту по одному."],
      ["14-20 с","Перший шматочок, реакція обличчя крупним планом, слів немає."],
      ["20-26 с","Продукт ділиться з близькими за столом, руки тягнуться по ще."],
      ["26-30 с","Фінал. Упаковка і продукт поруч, назва бренду і заклик до дії."]],
  pl:[["0-2 s","Hook. Tabliczka łamie się w zbliżeniu, dźwięk chrupnięcia na początku."],
      ["2-7 s","Opakowanie otwiera się na kuchennym stole, produkt w zbliżeniu."],
-     ["7-14 s","Skład widać oczami: składniki układają się wokół produktu po jednym."],
+     ["7-14 s","Skład widać oczami. Składniki układają się wokół produktu po jednym."],
      ["14-20 s","Pierwszy kawałek, reakcja twarzy w zbliżeniu, słów brak."],
      ["20-26 s","Produkt dzielony z bliskimi przy stole, ręce sięgają po jeszcze."],
      ["26-30 s","Finał. Opakowanie i produkt obok siebie, nazwa marki i wezwanie do działania."]],
  en:[["0-2 s","Hook. The bar snaps in close-up, the crack sound first."],
      ["2-7 s","The package opens on a kitchen table, product in close-up."],
-     ["7-14 s","Ingredients you can see: they arrange around the product one by one."],
+     ["7-14 s","Ingredients you can see. They arrange around the product one by one."],
      ["14-20 s","First bite, face reaction in close-up, no words."],
      ["20-26 s","Sharing with family at the table, hands reaching for more."],
      ["26-30 s","Final frame. Package and product side by side, brand name and call to action."]]},
 pets:{
  ua:[["0-2 с","Гак. Тварина тягне повідець або стрибає за іграшкою, кадр зупиняється на товарі."],
      ["2-7 с","Власник дістає товар, тварина помічає і підходить ближче."],
-     ["7-14 с","Товар у дії: прогулянка, гра або годування, камера на рівні очей тварини."],
-     ["14-20 с","Крупні плани: лапи, морда, товар поруч для масштабу."],
+     ["7-14 с","Товар у дії. Прогулянка, гра або годування, камера на рівні очей тварини."],
+     ["14-20 с","Крупні плани. Лапи, морда, товар поруч для масштабу."],
      ["20-26 с","Спокійна тварина вдома, власник гладить, товар у кадрі."],
      ["26-30 с","Фінал. Тварина дивиться у камеру, назва бренду і заклик до дії."]],
  pl:[["0-2 s","Hook. Zwierzę ciągnie smycz albo skacze za zabawką, kadr zatrzymuje się na produkcie."],
      ["2-7 s","Właściciel wyjmuje produkt, zwierzę zauważa i podchodzi bliżej."],
-     ["7-14 s","Produkt w akcji: spacer, zabawa albo karmienie, kamera na wysokości oczu zwierzęcia."],
-     ["14-20 s","Zbliżenia: łapy, pysk, produkt obok dla skali."],
+     ["7-14 s","Produkt w akcji. Spacer, zabawa albo karmienie, kamera na wysokości oczu zwierzęcia."],
+     ["14-20 s","Zbliżenia. Łapy, pysk, produkt obok dla skali."],
      ["20-26 s","Spokojne zwierzę w domu, właściciel głaszcze, produkt w kadrze."],
      ["26-30 s","Finał. Zwierzę patrzy w kamerę, nazwa marki i wezwanie do działania."]],
  en:[["0-2 s","Hook. The pet pulls the leash or pounces on the toy, frame stops on the product."],
      ["2-7 s","The owner takes the product out, the pet notices and comes closer."],
-     ["7-14 s","Product in action: walk, play or feeding, camera at the pet's eye level."],
-     ["14-20 s","Close-ups: paws, muzzle, product beside them for scale."],
+     ["7-14 s","Product in action. Walk, play or feeding, camera at the pet's eye level."],
+     ["14-20 s","Close-ups. Paws, muzzle, product beside them for scale."],
      ["20-26 s","A calm pet at home, owner stroking, product in frame."],
      ["26-30 s","Final frame. The pet looks into the camera, brand name and call to action."]]}
 };
-const HOOK_TEXT_LABEL = {ua:"Текст на екрані", pl:"Tekst na ekranie", en:"On-screen text"};
+const HOOK_TEXT_LABEL = {ua:"На екрані з'являються слова", pl:"Na ekranie pojawiają się słowa", en:"The screen shows the words"};
 function nicheFor(p){
   const s = " " + p.toLowerCase() + " ";
   for (const n of NICHES) for (const k of n.kw) if (s.includes(k)) return n;
@@ -739,6 +755,8 @@ function applyLang(){
   const fillList = (id, items) => { const ul = $(id); ul.textContent = "";
     for (const x of items){ const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); } };
   fillList("out-paid-examples", t.paidExamples); fillList("out-process", t.process);
+  $("t-strip-title").textContent = t.stripTitle; $("t-strip-link").textContent = t.stripLink;
+  fillList("out-strip", t.stripExamples);
   $("t-l-product").textContent = t.lProduct; $("t-l-platform").textContent = t.lPlatform;
   $("t-l-lang").textContent = t.lLang; $("b-generate").textContent = t.generate;
   $("t-note").textContent = t.note; $("t-honest").textContent = t.honest;
@@ -786,7 +804,7 @@ function generate(){
   const seed = hashSeed([p, buyer, problem, benefit, platform, lang, variantNo].join("|"));
   const rand = rng(seed);
   const nicheHooks = niche
-    ? niche.hooks[lang].map(h => h[0] + " " + HOOK_TEXT_LABEL[lang] + ': "' + h[1] + '".')
+    ? niche.hooks[lang].map(h => h[0].replace(/\.*$/, ".") + " " + HOOK_TEXT_LABEL[lang] + ' "' + h[1] + '".')
     : [];
   const genericPool = t.hooks.concat(t.extraHooks).map(h => fill(h, p));
   const mods = shuffled(t.modifiers, rand);
@@ -800,16 +818,16 @@ function generate(){
   picked = shuffled(picked, rand);
   const hooks = picked.map((h, i) => h + " " + mods[i % mods.length]);
   if (benefit){
-    hooks[0] = hooks[0] + " " + HOOK_TEXT_LABEL[lang] + ': "' + benefit + '".';
+    hooks[0] = hooks[0] + " " + HOOK_TEXT_LABEL[lang] + ' "' + benefit + '".';
   }
   const sceneSrc = (niche && NICHE_SCENES[niche.key] && NICHE_SCENES[niche.key][lang]) || t.scenes;
   const scenes = sceneSrc.map(s => [s[0], fill(s[1], p)]);
-  if (buyer) scenes[1][1] = scenes[1][1] + " " + t.buyerLine + ': "' + buyer + '".';
-  if (problem) scenes[1][1] = scenes[1][1] + " " + t.problemLine + ': "' + problem + '".';
-  if (benefit) scenes[4][1] = scenes[4][1] + " " + t.benefitLine + ': "' + benefit + '".';
+  if (buyer) scenes[1][1] = scenes[1][1] + " " + t.buyerLine + ' "' + buyer + '".';
+  if (problem) scenes[1][1] = scenes[1][1] + " " + t.problemLine + ' "' + problem + '".';
+  if (benefit) scenes[4][1] = scenes[4][1] + " " + t.benefitLine + ' "' + benefit + '".';
   const texts = t.texts.slice();
-  if (problem) texts[0] = t.problemLine + ': "' + problem + '".';
-  if (benefit) texts[1] = t.benefitLine + ': "' + benefit + '".';
+  if (problem) texts[0] = t.problemLine + ' "' + problem + '".';
+  if (benefit) texts[1] = t.benefitLine + ' "' + benefit + '".';
   const etsy = t.etsy.map(e => fill(e, p));
   const cta = t.cta[platform];
   const code = codeFor(p + "|" + buyer + "|" + problem + "|" + benefit + "|v" + variantNo, platform, lang);
@@ -820,14 +838,14 @@ function generate(){
   $("out-etsy").innerHTML = etsy.map(e => "<li>" + escapeHtml(e) + "</li>").join("");
   $("out-code").textContent = code;
   const meta = [];
-  if (buyer) meta.push(t.buyerLine + ": " + buyer);
-  if (problem) meta.push(t.problemLine + ": " + problem);
-  if (benefit) meta.push(t.benefitLine + ": " + benefit);
+  if (buyer) meta.push(t.buyerLine + " " + buyer + ".");
+  if (problem) meta.push(t.problemLine + " " + problem + ".");
+  if (benefit) meta.push(t.benefitLine + " " + benefit + ".");
   lastBrief = [...meta, ...(meta.length ? [""] : []),
-    t.hHooks + ":", ...hooks.map((h,i)=>(i+1)+". "+h), "",
-    t.hStory + ":", ...scenes.map(s=>s[0]+" "+s[1]), "",
-    t.hText + ": " + texts.join(" "), t.hCta + ": " + cta, "",
-    t.hEtsy + ":", ...etsy].join("\n");
+    t.hHooks + ".", ...hooks.map((h,i)=>(i+1)+". "+h), "",
+    t.hStory + ".", ...scenes.map(s=>s[0]+" "+s[1]), "",
+    t.hText + ". " + texts.join(" "), t.hCta + ". " + cta, "",
+    t.hEtsy + ".", ...etsy].join("\n");
   const subject = t.mailSubject.split("{code}").join(code);
   const body = t.mailBody.split("{code}").join(code).split("{p}").join(p)
     .split("{platform}").join(platform).split("{brief}").join(lastBrief);
