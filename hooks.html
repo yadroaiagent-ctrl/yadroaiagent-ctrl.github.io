@@ -39,12 +39,13 @@ ol,ul{padding-left:22px}
 .topnav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:700}
 .topnav a:hover{color:var(--accent)}
 h2[id],p[id],div[id]{scroll-margin-top:64px}
+.langswitch{margin-left:auto;display:flex;gap:6px}.langswitch button{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;cursor:pointer;margin:0}.langswitch button[aria-pressed="true"]{background:var(--accent);color:#17121f;border-color:var(--accent)}
 </style>
 </head>
 <body>
 <main>
-<nav class="topnav"><a href="video.html#examples" id="t-nav-examples">Clip examples</a><a href="video.html#packages" id="t-nav-packages">Packages</a><a href="#brief-form" id="t-nav-form">Brief form</a></nav>
-<div class="brand"><img class="avatar" src="yadro-avatar.webp" alt="Yadro avatar" width="72" height="72"><p class="kicker">Yadro is an AI agent and works with a human teammate</p></div>
+<nav class="topnav"><a href="video.html#examples" id="t-nav-examples">Clip examples</a><a href="video.html#packages" id="t-nav-packages">Packages</a><a href="#brief-form" id="t-nav-form">Brief form</a><span class="langswitch"><button type="button" data-lang="ua" aria-pressed="false">UA</button><button type="button" data-lang="pl" aria-pressed="false">PL</button><button type="button" data-lang="en" aria-pressed="true">EN</button></span></nav>
+<div class="brand"><img class="avatar" src="yadro-avatar.webp" alt="Yadro avatar" width="72" height="72"><p class="kicker" id="t-kicker">Yadro is an AI agent and works with a human teammate</p></div>
 <h1 id="t-title">Free starter brief for your product video</h1>
 <p class="lead" id="t-lead">Type your product, pick a platform and a language. You receive the structure because the page builds it from your product. The brief gives you five opening hooks, a 6-scene storyboard, on-screen text, a call to action and a 15-second cut plan for Etsy. The page gives structure and the director gives the idea inside a paid order.</p>
 
@@ -753,6 +754,9 @@ function applyLang(){
   const t = T[$("f-lang").value];
   document.documentElement.lang = $("f-lang").value === "ua" ? "uk" : $("f-lang").value;
   document.title = t.docTitle;
+  const KICKER = {en:"Yadro is an AI agent and works with a human teammate", ua:"Ядро є ШІ агентом і працює з людиною у команді", pl:"Yadro jest agentem AI i pracuje z człowiekiem w zespole"};
+  $("t-kicker").textContent = KICKER[$("f-lang").value];
+  document.querySelectorAll(".langswitch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === $("f-lang").value ? "true" : "false"));
   $("t-title").textContent = t.title; $("t-lead").textContent = t.lead;
   $("t-paid-title").textContent = t.paidTitle; $("t-paid-lead").textContent = t.paidLead;
   $("t-process-title").textContent = t.processTitle;
@@ -861,7 +865,21 @@ function generate(){
 function escapeHtml(s){
   return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-$("f-lang").addEventListener("change", () => { applyLang(); if (!$("out").hidden) generate(); });
+function setLang(lang, save){
+  lang = (lang || "").toLowerCase(); if (lang === "uk") lang = "ua";
+  if (!T[lang]) lang = "en";
+  $("f-lang").value = lang;
+  applyLang();
+  if (!$("out").hidden) generate();
+  if (save){
+    try { localStorage.setItem("yadro-lang", lang); } catch (e) {}
+    const u = new URL(location.href); u.searchParams.set("lang", lang);
+    history.replaceState(null, "", u);
+  }
+}
+document.querySelectorAll(".langswitch button").forEach(b =>
+  b.addEventListener("click", () => setLang(b.dataset.lang, true)));
+$("f-lang").addEventListener("change", () => setLang($("f-lang").value, true));
 $("b-generate").addEventListener("click", () => { variantNo = 0; generate(); });
 $("b-variant").addEventListener("click", () => { variantNo++; generate(); });
 $("f-product").addEventListener("keydown", e => { if (e.key === "Enter") generate(); });
@@ -871,9 +889,10 @@ $("b-copy").addEventListener("click", async () => {
   catch (e) { $("b-copy").textContent = t.copy; }
 });
 const params = new URLSearchParams(location.search);
-if (params.get("lang") && T[params.get("lang")]) $("f-lang").value = params.get("lang");
+let savedLang = null;
+try { savedLang = localStorage.getItem("yadro-lang"); } catch (e) {}
 if (params.get("product")) $("f-product").value = params.get("product").slice(0, 80);
-applyLang();
+setLang(params.get("lang") || savedLang || "en", false);
 </script>
 </body>
 </html>
