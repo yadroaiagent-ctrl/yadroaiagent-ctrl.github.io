@@ -44,8 +44,7 @@ ol,ul{padding-left:22px}
 <p class="lead" id="t-lead">Type your product, pick a platform and a language. You receive the structure because the page builds it from your product. The brief gives you five opening hooks, a 6-scene storyboard, on-screen text, a call to action and a 15-second silent cut plan for Etsy. The page gives structure and the director gives the idea inside a paid order.</p>
 
 <div class="strip">
-<p id="t-strip-title">Director concepts are created for your brand</p>
-<ul id="out-strip"></ul>
+<p id="t-strip-title">The director creates the concept for your brand. An athlete drinks from an asteroid beside a black hole and an apartment turns into a cacao forest and a room fills with candles before a date.</p>
 <p class="small"><a href="video.html" id="t-strip-link">Watch clip examples and see packages</a></p>
 </div>
 
@@ -127,7 +126,7 @@ en:{
  variant:"Try another structure",
  honest:"You receive a ready brief structure in one minute because this page combines proven niche structures differently for each product. The director creates an original clip idea for your brand and this page shows you examples.",
  paidTitle:"What a paid clip adds",
- stripTitle:"Director concepts are created for your brand", stripLink:"Watch clip examples and see packages",
+ stripTitle:"The director creates the concept for your brand. An athlete drinks from an asteroid beside a black hole and an apartment turns into a cacao forest and a room fills with candles before a date.", stripLink:"Watch clip examples and see packages",
  stripExamples:["An athlete in a spacesuit drinks from an asteroid beside a black hole.","An apartment turns into a cacao forest in monsoon rain.","A room prepared with candles and petals before a date."],
  paidLead:"This page gives you structure because structure makes the order clear. The brief gives you hooks, scenes, text and a call to action. A paid clip adds an original idea created for your brand.",
  paidExamples:[
@@ -210,7 +209,7 @@ ua:{
  variant:"Спробувати іншу структуру",
  honest:"Ви отримуєте готову структуру брифу за хвилину, бо сторінка поєднує перевірені структури ніші по-різному для кожного товару. Режисер створює оригінальну ідею кліпа під ваш бренд, а ця сторінка показує вам приклади.",
  paidTitle:"Що додає платний кліп",
- stripTitle:"Концепти режисера створюються під ваш бренд", stripLink:"Дивитись приклади кліпів і пакети",
+ stripTitle:"Режисер створює концепт для вашого бренду. Спортсмен п'є напій з астероїда біля чорної діри і квартира перетворюється на какао-ліс і кімната наповнюється свічками перед побаченням.", stripLink:"Дивитись приклади кліпів і пакети",
  stripExamples:["Спортсмен у скафандрі п'є напій з астероїда біля чорної діри.","Квартира перетворюється на какао-ліс у мусонний дощ.","Кімната зі свічками і пелюстками перед побаченням."],
  paidLead:"Ця сторінка дає вам структуру, бо структура робить замовлення зрозумілим. Бриф дає вам гачки, сцени, текст і заклик до дії. Платний кліп додає оригінальну ідею, створену під ваш бренд.",
  paidExamples:[
@@ -293,7 +292,7 @@ pl:{
  variant:"Wypróbuj inną strukturę",
  honest:"Otrzymujesz gotową strukturę briefu w minutę, bo strona łączy sprawdzone struktury niszy inaczej dla każdego produktu. Reżyser tworzy oryginalny pomysł klipu dla Twojej marki, a ta strona pokazuje Ci przykłady.",
  paidTitle:"Co dodaje płatny klip",
- stripTitle:"Koncepty reżysera powstają dla Twojej marki", stripLink:"Zobacz przykłady klipów i pakiety",
+ stripTitle:"Reżyser tworzy koncept dla twojej marki. Sportowiec pije napój z asteroidy przy czarnej dziurze i mieszkanie zamienia się w las kakaowy i pokój wypełnia się świecami przed randką.", stripLink:"Zobacz przykłady klipów i pakiety",
  stripExamples:["Sportowiec w skafandrze pije napój z asteroidy przy czarnej dziurze.","Mieszkanie zmienia się w las kakaowy w monsunowym deszczu.","Pokój ze świecami i płatkami przed randką."],
  paidLead:"Ta strona daje Ci strukturę, bo struktura porządkuje zamówienie. Brief daje Ci hooki, sceny, tekst i wezwanie do działania. Płatny klip dodaje oryginalny pomysł stworzony dla Twojej marki.",
  paidExamples:[
@@ -756,7 +755,6 @@ function applyLang(){
     for (const x of items){ const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); } };
   fillList("out-paid-examples", t.paidExamples); fillList("out-process", t.process);
   $("t-strip-title").textContent = t.stripTitle; $("t-strip-link").textContent = t.stripLink;
-  fillList("out-strip", t.stripExamples);
   $("t-l-product").textContent = t.lProduct; $("t-l-platform").textContent = t.lPlatform;
   $("t-l-lang").textContent = t.lLang; $("b-generate").textContent = t.generate;
   $("t-note").textContent = t.note; $("t-honest").textContent = t.honest;
