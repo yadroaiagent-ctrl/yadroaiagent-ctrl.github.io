@@ -224,6 +224,150 @@ pl:{
  mailBody:"Cześć Yadro,\n\nWygenerowałem brief na Waszej stronie i chcę zamówić ten klip.\n\nKod briefu: {code}\nProdukt: {p}\nPlatforma: {platform}\nJęzyk: polski\n\n{brief}\n\nPotwierdźcie cenę i następny krok."
 }
 };
+const NICHES = [
+{key:"pets", kw:["для собак","для котів","для тварин","шлейк","dog","cat ","pet","harness","pies","kota","smycz","obroża","корм"],
+ hooks:{
+  ua:[["Собака тягне повідець, кадр різко зупиняється на товарі у дії","Прогулянка без тяганини"],
+      ["Кіт ігнорує стару іграшку, новий товар падає у кадр, кіт стрибає","Тест пройдено котом"],
+      ["Крупний план лап на підлозі, товар поруч для масштабу","Розмір видно одразу"],
+      ["Тварина їсть або грається, камера на рівні її очей","Їй це подобається"],
+      ["До і після одним кадром: безлад до, спокійна тварина після","Спокій за 2 секунди"]],
+  pl:[["Pies ciągnie smycz, kadr zatrzymuje się na produkcie w akcji","Spacer bez ciągnięcia"],
+      ["Kot ignoruje starą zabawkę, nowy produkt wpada w kadr, kot skacze","Test kota zaliczony"],
+      ["Zbliżenie łap na podłodze, produkt obok dla skali","Rozmiar widać od razu"],
+      ["Zwierzę je albo się bawi, kamera na wysokości jego oczu","Jemu się podoba"],
+      ["Przed i po w jednym kadrze: bałagan, potem spokojne zwierzę","Spokój w 2 sekundy"]],
+  en:[["A dog pulls the leash, the frame stops on the product in action","Walks without the pulling"],
+      ["A cat ignores the old toy, the new product drops in, the cat pounces","Cat approved"],
+      ["Close-up of paws on the floor, product beside them for scale","Size you can see"],
+      ["The pet eats or plays, camera at eye level with the animal","They love it"],
+      ["Before and after in one frame: mess, then a calm pet","Calm in 2 seconds"]]}},
+{key:"candle", kw:["свіч","віск","candle","wax","świec","wosk"],
+ hooks:{
+  ua:[["Сірник спалахує у темряві, полум'я запалює ґніт, кімната оживає","Запали вечір"],
+      ["Крупний план воску, що тане і стікає по стінці банки","Аромат видно очима"],
+      ["Рука ставить свічку біля ванни, пара і полум'я в одному кадрі","Твоя година тиші"],
+      ["Свічка горить, за вікном дощ, камера повільно наїжджає","Затишок без слів"],
+      ["Три свічки запалюються одна за одною у ритмі","Обери свій аромат"]],
+  pl:[["Zapałka błyska w ciemności, płomień zapala knot, pokój ożywa","Zapal wieczór"],
+      ["Zbliżenie topniejącego wosku spływającego po ściance słoika","Zapach widać oczami"],
+      ["Dłoń stawia świecę przy wannie, para i płomień w jednym kadrze","Twoja godzina ciszy"],
+      ["Świeca płonie, za oknem deszcz, kamera powoli się zbliża","Przytulnie bez słów"],
+      ["Trzy świece zapalają się jedna po drugiej w rytmie","Wybierz swój zapach"]],
+  en:[["A match flares in the dark, the flame catches the wick, the room wakes up","Light the evening"],
+      ["Close-up of wax melting and running down the jar wall","You can see the scent"],
+      ["A hand sets the candle by the bath, steam and flame in one frame","Your quiet hour"],
+      ["The candle burns, rain on the window, camera pushes in slowly","Cosy, no words needed"],
+      ["Three candles light one after another in rhythm","Pick your scent"]]}},
+{key:"coffee", kw:["кав","чай","матча","coffee","tea","matcha","kawa","herbata"],
+ hooks:{
+  ua:[["Зерна сиплються у млинок, звук і рух першим кадром","Свіже обсмаження"],
+      ["Гаряча вода ллється на каву, піна піднімається крупним планом","Перший ковток близько"],
+      ["Чашка парує на світанку, рука тягнеться до неї","Ранок починається тут"],
+      ["Матча збивається вінчиком, зелена піна закручується","Ритуал за 30 секунд"],
+      ["Пакет відкривається, зерна крупним планом, аромат майже видно","Відкривай і вдихай"]],
+  pl:[["Ziarna sypią się do młynka, dźwięk i ruch w pierwszym kadrze","Świeże palenie"],
+      ["Gorąca woda leje się na kawę, pianka rośnie w zbliżeniu","Pierwszy łyk blisko"],
+      ["Filiżanka paruje o świcie, dłoń sięga po nią","Poranek zaczyna się tutaj"],
+      ["Matcha ubijana trzepaczką, zielona pianka wiruje","Rytuał w 30 sekund"],
+      ["Paczka się otwiera, ziarna w zbliżeniu, zapach prawie widać","Otwórz i powąchaj"]],
+  en:[["Beans pour into the grinder, sound and motion in the first frame","Fresh roast"],
+      ["Hot water hits the coffee, bloom rising in close-up","First sip is close"],
+      ["A cup steams at sunrise, a hand reaches for it","Morning starts here"],
+      ["Matcha whisked fast, green foam swirling","The 30-second ritual"],
+      ["The bag opens, beans in close-up, you can almost smell it","Open and breathe in"]]}},
+{key:"skincare", kw:["крем","сироват","маск","космет","skincare","serum","cream","krem","kosmetyk","balsam","шкір"],
+ hooks:{
+  ua:[["Крапля сироватки падає на шкіру і розтікається сяйвом","Сяйво без фільтра"],
+      ["Текстура крему крупним планом, палець проводить смугу","Легка, як повітря"],
+      ["До і після одним рухом камери: втомлена шкіра, свіже обличчя","Різниця за тиждень"],
+      ["Баночка відкривається, поверхня крему ідеально гладка","Перший дотик"],
+      ["Ранковий ритуал у прискоренні: вмивання, сироватка, усмішка","5 хвилин для себе"]],
+  pl:[["Kropla serum spada na skórę i rozlewa się blaskiem","Blask bez filtra"],
+      ["Tekstura kremu w zbliżeniu, palec prowadzi smugę","Lekki jak powietrze"],
+      ["Przed i po jednym ruchem kamery: zmęczona skóra, świeża twarz","Różnica w tydzień"],
+      ["Słoiczek się otwiera, powierzchnia kremu idealnie gładka","Pierwszy dotyk"],
+      ["Poranny rytuał w przyspieszeniu: mycie, serum, uśmiech","5 minut dla siebie"]],
+  en:[["A serum drop lands on skin and spreads into a glow","Glow, no filter"],
+      ["Cream texture in close-up, a finger draws one smooth stripe","Light as air"],
+      ["Before and after in one camera move: tired skin, fresh face","One week apart"],
+      ["The jar opens, the cream surface perfectly smooth","First touch"],
+      ["Morning ritual sped up: cleanse, serum, smile","5 minutes for you"]]}},
+{key:"jewelry", kw:["сереж","прикрас","намист","браслет","earring","jewel","necklace","kolczyk","biżuter","naszyjnik","bransoletk"],
+ hooks:{
+  ua:[["Сережка гойдається на вусі, світло грає на поверхні","Рух, який помічають"],
+      ["Прикраса падає на оксамит у сповільненні, блиск крупним планом","Деталь ручної роботи"],
+      ["Рука з браслетом тягнеться до чашки, прикраса у центрі кадру","Щодня, не тільки на свято"],
+      ["Три пари сережок по черзі на одному вусі, швидкі склеювання","Обери свою пару"],
+      ["Намисто застібається на шиї, камера від'їжджає до образу","Образ завершено"]],
+  pl:[["Kolczyk kołysze się na uchu, światło gra na powierzchni","Ruch, który widać"],
+      ["Biżuteria spada na aksamit w zwolnionym tempie, błysk w zbliżeniu","Detal ręcznej roboty"],
+      ["Dłoń z bransoletką sięga po filiżankę, biżuteria w centrum kadru","Na co dzień, nie tylko od święta"],
+      ["Trzy pary kolczyków po kolei na jednym uchu, szybkie cięcia","Wybierz swoją parę"],
+      ["Naszyjnik zapina się na szyi, kamera odjeżdża do całej stylizacji","Stylizacja gotowa"]],
+  en:[["An earring swings on the ear, light playing on the surface","Movement that gets noticed"],
+      ["Jewellery drops onto velvet in slow motion, sparkle in close-up","Handmade detail"],
+      ["A hand with the bracelet reaches for a cup, jewellery centre frame","Every day, not just occasions"],
+      ["Three earring pairs on one ear in quick cuts","Pick your pair"],
+      ["The necklace clasps, camera pulls back to the full look","Look complete"]]}},
+{key:"clothing", kw:["одяг","сукн","костюм","футбол","худі","білизн","dress","shirt","hoodie","clothing","ubran","sukien","koszul","bluza","bielizn"],
+ hooks:{
+  ua:[["Тканина розвівається у русі, модель повертається до камери","Рух тканини продає"],
+      ["Крупний план шва і фактури, палець ковзає по матеріалу","Якість видно близько"],
+      ["Один образ, три місця: вулиця, кава, вечір, швидкі склеювання","Один костюм, три дні"],
+      ["Одяг падає на ліжко, далі одразу на моделі у дзеркалі","Приміряй поглядом"],
+      ["Деталь крупним планом: ґудзик, кишеня, манжета по черзі","Деталі образу"]],
+  pl:[["Tkanina faluje w ruchu, modelka obraca się do kamery","Ruch tkaniny sprzedaje"],
+      ["Zbliżenie szwu i faktury, palec prowadzi po materiale","Jakość widać z bliska"],
+      ["Jedna stylizacja, trzy miejsca: ulica, kawa, wieczór, szybkie cięcia","Jeden zestaw, trzy dni"],
+      ["Ubranie spada na łóżko, potem od razu na modelce w lustrze","Przymierz wzrokiem"],
+      ["Detal w zbliżeniu: guzik, kieszeń, mankiet po kolei","Detale trzymają stylizację"]],
+  en:[["Fabric flows in motion, the model turns to camera","Fabric movement sells"],
+      ["Close-up of stitching and texture, a finger traces the material","Quality up close"],
+      ["One outfit, three places: street, coffee, evening, quick cuts","One outfit, three days"],
+      ["The garment drops on the bed, then on the model in the mirror","Try it on with your eyes"],
+      ["Detail close-ups: button, pocket, cuff in turn","Details hold the look"]]}},
+{key:"food", kw:["шоколад","цукер","мед","варення","джем","печиво","chocolate","honey","jam","cookie","czekolad","miód","dżem","ciastecz"],
+ hooks:{
+  ua:[["Плитка ламається крупним планом, звук хрускоту першим","Хрускіт, який чути"],
+      ["Мед стікає ложкою у сповільненні, золота нитка тягнеться","Справжній мед видно"],
+      ["Шоколад тане на язиці, очі заплющуються від смаку","Смак без слів"],
+      ["Банку відкривають, ложка зачерпує варення з ягодами","Ягоди цілі, як домашнє"],
+      ["Печиво розламується, начинка тягнеться між половинками","Всередині найкраще"]],
+  pl:[["Tabliczka łamie się w zbliżeniu, dźwięk chrupnięcia na początku","Chrupnięcie słychać"],
+      ["Miód spływa z łyżki w zwolnionym tempie, złota nić się ciągnie","Prawdziwy miód widać"],
+      ["Czekolada topi się na języku, oczy zamykają się ze smaku","Smak bez słów"],
+      ["Słoik się otwiera, łyżka nabiera dżem z owocami","Owoce całe, jak domowy"],
+      ["Ciasteczko się łamie, nadzienie ciągnie się między połówkami","Najlepsze jest w środku"]],
+  en:[["The bar snaps in close-up, the crack sound first","Hear the snap"],
+      ["Honey drips from a spoon in slow motion, a golden thread","Real honey shows"],
+      ["Chocolate melts on the tongue, eyes close at the taste","Taste without words"],
+      ["The jar opens, a spoon scoops jam with whole berries","Whole fruit, homemade style"],
+      ["The cookie breaks, filling stretches between halves","The best part is inside"]]}},
+{key:"fitness", kw:["гантел","еспандер","фітнес","бокс","fitness","dumbbell","resistance","boxing","hantle","gumy oporowe","boksersk","yoga mat","килимок"],
+ hooks:{
+  ua:[["Еспандер розтягується до межі, м'язи напружені крупним планом","Опір, який відчуваєш"],
+      ["Гантель піднімається у сповільненні, крапля поту падає","Сила у кадрі"],
+      ["Тренування вдома у прискоренні: три вправи за 2 секунди","Зал у твоїй кімнаті"],
+      ["Рукавички ударяють грушу, звук удару першим кадром","Удар, який чути"],
+      ["До і після: слабкий старт, впевнена поза з товаром","Прогрес видно"]],
+  pl:[["Guma oporowa rozciąga się do granicy, mięśnie napięte w zbliżeniu","Opór, który czujesz"],
+      ["Hantel unosi się w zwolnionym tempie, kropla potu spada","Siła w kadrze"],
+      ["Trening w domu w przyspieszeniu: trzy ćwiczenia w 2 sekundy","Siłownia w Twoim pokoju"],
+      ["Rękawice uderzają w worek, dźwięk uderzenia w pierwszym kadrze","Uderzenie słychać"],
+      ["Przed i po: słaby start, pewna poza z produktem","Postęp widać"]],
+  en:[["The resistance band stretches to its limit, muscles tense in close-up","Resistance you can feel"],
+      ["A dumbbell rises in slow motion, a drop of sweat falls","Strength in frame"],
+      ["Home workout sped up: three exercises in 2 seconds","A gym in your room"],
+      ["Gloves hit the bag, impact sound in the first frame","Hear the hit"],
+      ["Before and after: shaky start, confident pose with the product","Progress you can see"]]}}
+];
+const HOOK_TEXT_LABEL = {ua:"Текст на екрані", pl:"Tekst na ekranie", en:"On-screen text"};
+function nicheFor(p){
+  const s = " " + p.toLowerCase() + " ";
+  for (const n of NICHES) for (const k of n.kw) if (s.includes(k)) return n;
+  return null;
+}
 const $ = id => document.getElementById(id);
 let lastBrief = "";
 function fill(s, p){ return s.split("{p}").join(p); }
@@ -248,7 +392,10 @@ function applyLang(){
 function generate(){
   const lang = $("f-lang").value, t = T[lang], platform = $("f-platform").value;
   const p = $("f-product").value.trim() || t.fallback;
-  const hooks = t.hooks.map(h => fill(h, p));
+  const niche = nicheFor(p);
+  const hooks = niche
+    ? niche.hooks[lang].map(h => h[0] + " " + HOOK_TEXT_LABEL[lang] + ': "' + h[1] + '".')
+    : t.hooks.map(h => fill(h, p));
   const scenes = t.scenes.map(s => [s[0], fill(s[1], p)]);
   const etsy = t.etsy.map(e => fill(e, p));
   const cta = t.cta[platform];
