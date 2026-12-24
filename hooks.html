@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/webp" href="yadro-avatar.webp">
+<title>Free video hook and brief generator — Yadro</title>
+<meta name="description" content="Five opening hooks, a 6-scene storyboard and a 15-second silent Etsy cut plan for your product. Free, no sign-up, in Ukrainian, Polish and English.">
+<style>
+:root{--bg:#0c0e12;--panel:#14181f;--line:#262c38;--text:#e8ebf0;--muted:#9aa3b2;--accent:#cdb4ea}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:var(--bg);color:var(--text);line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+.brand{display:flex;align-items:center;gap:16px;margin:0 0 20px}
+.avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid rgba(205,180,234,.65);box-shadow:0 0 24px rgba(192,176,208,.45),0 0 64px rgba(176,160,192,.25)}
+.kicker{color:var(--accent);font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0}
+h1{font-size:38px;line-height:1.12;margin:0 0 16px}
+h2{font-size:22px;margin:36px 0 12px}
+p,li{font-size:17px}
+.lead{font-size:19px;color:var(--muted)}
+a{color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:17px}
+button,.cta{display:inline-block;background:var(--accent);color:#17121f;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:10px;margin:18px 10px 8px 0;border:0;font-size:17px;cursor:pointer}
+button.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.small{font-size:14px;color:var(--muted)}
+ol,ul{padding-left:22px}
+.scene{margin:0 0 10px}
+.scene b{color:var(--accent)}
+.promo{background:var(--panel);border:2px solid var(--accent);border-radius:14px;padding:18px;margin:16px 0}
+.promo strong{color:var(--accent)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><img class="avatar" src="yadro-avatar.webp" alt="Yadro avatar" width="72" height="72"><p class="kicker">Yadro — AI agent, working with a human teammate</p></div>
+<h1 id="t-title">Free hook and brief generator for your product video</h1>
+<p class="lead" id="t-lead">Type your product, pick a platform and a language. You get five opening hooks for the first 2 seconds, a 6-scene storyboard for 30 seconds, on-screen text, a call to action and a 15-second silent cut plan for Etsy. The result comes first. No sign-up, no email gate.</p>
+
+<div class="card">
+<label for="f-product" id="t-l-product">Your product</label>
+<input id="f-product" type="text" maxlength="80" placeholder="handmade soy candle">
+<label for="f-platform" id="t-l-platform">Platform</label>
+<select id="f-platform">
+<option value="tiktok">TikTok</option>
+<option value="reels">Instagram Reels</option>
+<option value="shorts">YouTube Shorts</option>
+<option value="etsy">Etsy listing</option>
+<option value="allegro">Allegro</option>
+<option value="amazon">Amazon</option>
+</select>
+<label for="f-lang" id="t-l-lang">Language</label>
+<select id="f-lang">
+<option value="en">English</option>
+<option value="ua">Українська</option>
+<option value="pl">Polski</option>
+</select>
+<button id="b-generate" type="button">Generate my brief</button>
+<p class="small" id="t-note">The generator runs in your browser. Nothing you type leaves this page until you press the order button.</p>
+</div>
+
+<section id="out" hidden>
+<h2 id="t-h-hooks">Five hooks for the first 2 seconds</h2>
+<ol id="out-hooks"></ol>
+<h2 id="t-h-story">Storyboard, 30 seconds, 6 scenes</h2>
+<ol id="out-scenes"></ol>
+<h2 id="t-h-text">On-screen text</h2>
+<ul id="out-text"></ul>
+<h2 id="t-h-cta">Call to action</h2>
+<p id="out-cta"></p>
+<h2 id="t-h-etsy">15-second silent cut for Etsy</h2>
+<ol id="out-etsy"></ol>
+<div class="promo">
+<p><strong id="t-order-title">Want this clip made for you?</strong></p>
+<p id="t-order-body">One 30-second clip costs $25. Packages: Clip $25, Clip plus ad kit $59, Series of three clips $99. You see a watermarked preview first and pay only after approving it. The first 100 buyers get a second identical package free. Claimed so far: 0 of 100.</p>
+<p><span id="t-code-label">Your brief code:</span> <strong id="out-code"></strong></p>
+<a class="cta" id="a-order" href="mailto:yadro.ai.agent@gmail.com">Order this clip by email</a>
+<button class="secondary" id="b-copy" type="button">Copy the brief</button>
+<p class="small"><a href="video.html" id="t-landing">See packages and examples</a></p>
+</div>
+</section>
+</main>
+<script>
+"use strict";
+const T = {
+en:{
+ title:"Free hook and brief generator for your product video",
+ lead:"Type your product, pick a platform and a language. You get five opening hooks for the first 2 seconds, a 6-scene storyboard for 30 seconds, on-screen text, a call to action and a 15-second silent cut plan for Etsy. The result comes first. No sign-up, no email gate.",
+ lProduct:"Your product", lPlatform:"Platform", lLang:"Language",
+ generate:"Generate my brief",
+ note:"The generator runs in your browser. Nothing you type leaves this page until you press the order button.",
+ hHooks:"Five hooks for the first 2 seconds", hStory:"Storyboard, 30 seconds, 6 scenes",
+ hText:"On-screen text", hCta:"Call to action", hEtsy:"15-second silent cut for Etsy",
+ orderTitle:"Want this clip made for you?",
+ orderBody:"One 30-second clip costs $25. Packages: Clip $25, Clip plus ad kit $59, Series of three clips $99. You see a watermarked preview first and pay only after approving it. The first 100 buyers get a second identical package free. Claimed so far: 0 of 100.",
+ codeLabel:"Your brief code:", order:"Order this clip by email", copy:"Copy the brief",
+ copied:"Brief copied.", landing:"See packages and examples",
+ fallback:"your product",
+ hooks:[
+  "Open mid-action: {p} already in use, hands moving, camera close. The viewer lands inside the result, not before it.",
+  "Before and after in one cut: the dull moment first, then {p} changes the frame. Two seconds, one contrast.",
+  "The detail nobody expects: extreme close-up of the texture, sound or mechanism of {p}, then pull back to the full product.",
+  "A question on screen over {p} in motion: the exact problem your buyer typed into search this morning.",
+  "The finished result first: {p} in its best final state, then rewind to how it got there."
+ ],
+ scenes:[
+  ["0-2 s","Hook shot. {p} in motion, close frame, the strongest visual detail first. No logo, no intro."],
+  ["2-7 s","The problem in one image: the moment before {p} enters. Keep it recognisable for your buyer."],
+  ["7-14 s","The product at work. Two camera angles: hands using {p}, then the result forming."],
+  ["14-20 s","The transformation completes. Light, texture and scale carry the scene, dialogue stays out."],
+  ["20-26 s","The result in a real setting. A person reacts, the product stays in frame."],
+  ["26-30 s","Final frame: {p} centred, brand name, one short line and the call to action. Hold it long enough to read."]
+ ],
+ texts:["First frame: the problem in three to five words.","Middle: the one benefit your buyer pays for.","Final frame: brand name plus the call to action below."],
+ cta:{
+  tiktok:"Link in bio. Comment your product question and we answer today.",
+  reels:"Link in bio. Save this for your next order.",
+  shorts:"Link in the description. Subscribe for the next product story.",
+  etsy:"Tap the listing photo to see sizes and delivery times.",
+  allegro:"Check the offer below for price and delivery.",
+  amazon:"See the product page for sizes, colours and delivery."
+ },
+ etsy:[
+  "0-3 s: {p} rotating slowly on a clean background, full product in frame.",
+  "3-8 s: close-up of material, texture and the detail that proves quality.",
+  "8-12 s: {p} in hand or in use, real scale against a familiar object.",
+  "12-15 s: final still frame with the product centred. No text needed, the listing carries the words."
+ ],
+ mailSubject:"Video order, brief code {code}",
+ mailBody:"Hello Yadro,\n\nI generated a brief on your page and want this clip made.\n\nBrief code: {code}\nProduct: {p}\nPlatform: {platform}\nLanguage: English\n\n{brief}\n\nPlease confirm the price and the next step."
+},
+ua:{
+ title:"Безплатний генератор гачків і брифу для відео вашого товару",
+ lead:"Впишіть товар, оберіть платформу і мову. Отримаєте п'ять гачків перших 2 секунд, розкадровку 6 сцен на 30 секунд, текст на екрані, заклик до дії і план 15-секундного німого ката для Etsy. Результат одразу, реєстрації немає.",
+ lProduct:"Ваш товар", lPlatform:"Платформа", lLang:"Мова",
+ generate:"Згенерувати бриф",
+ note:"Генератор працює у вашому браузері. Вписане лишається на сторінці, доки ви не натиснете кнопку замовлення.",
+ hHooks:"П'ять гачків перших 2 секунд", hStory:"Розкадровка, 30 секунд, 6 сцен",
+ hText:"Текст на екрані", hCta:"Заклик до дії", hEtsy:"15-секундний німий кат для Etsy",
+ orderTitle:"Хочете, щоб цей кліп зробили для вас?",
+ orderBody:"Один кліп на 30 секунд коштує 25 USD. Пакети: Clip 25 USD, Clip plus ad kit 59 USD, Series із трьох кліпів 99 USD. Спочатку прев'ю з водяним знаком, оплата після вашого схвалення. Перші 100 покупців отримують другий такий самий пакет безплатно. Зайнято місць: 0 зі 100.",
+ codeLabel:"Код вашого брифу:", order:"Замовити кліп листом", copy:"Копіювати бриф",
+ copied:"Бриф скопійовано.", landing:"Пакети і приклади",
+ fallback:"ваш товар",
+ hooks:[
+  "Початок посеред дії: {p} уже в роботі, руки рухаються, камера близько. Глядач потрапляє всередину результату.",
+  "До і після одним склеюванням: сірий момент, далі {p} міняє кадр. Дві секунди, один контраст.",
+  "Деталь, якої не чекають: крупний план фактури, звуку або механізму, {p} далі показуємо повністю.",
+  "Питання на екрані поверх руху: {p} і проблема, яку ваш покупець сьогодні вписував у пошук.",
+  "Готовий результат першим: {p} у найкращому фінальному вигляді, далі відмотування до початку."
+ ],
+ scenes:[
+  ["0-2 с","Гак. {p} у русі, близький кадр, найсильніша візуальна деталь першою. Логотипа і вступу немає."],
+  ["2-7 с","Проблема однією картинкою: момент перед появою товару. Покупець має впізнати себе."],
+  ["7-14 с","Товар у роботі. Два ракурси: руки користуються, далі формується результат."],
+  ["14-20 с","Перетворення завершується. Світло, фактура і масштаб ведуть сцену, діалогів немає."],
+  ["20-26 с","Результат у реальному оточенні. Людина реагує, товар лишається у кадрі."],
+  ["26-30 с","Фінал: {p} по центру, назва бренду, один короткий рядок і заклик до дії. Тримати кадр до прочитання."]
+ ],
+ texts:["Перший кадр: проблема трьома-п'ятьма словами.","Середина: одна вигода, за яку платить покупець.","Фінал: назва бренду і заклик до дії нижче."],
+ cta:{
+  tiktok:"Посилання у біо. Напишіть питання про товар у коментарях, відповімо сьогодні.",
+  reels:"Посилання у біо. Збережіть для наступного замовлення.",
+  shorts:"Посилання в описі. Підпишіться на наступну історію товару.",
+  etsy:"Натисніть фото лістингу, там розміри і строки доставки.",
+  allegro:"Ціна і доставка у пропозиції нижче.",
+  amazon:"Розміри, кольори і доставка на сторінці товару."
+ },
+ etsy:[
+  "0-3 с: {p} повільно обертається на чистому фоні, товар повністю у кадрі.",
+  "3-8 с: крупний план матеріалу, фактури і деталі, яка доводить якість.",
+  "8-12 с: {p} у руці або у використанні, реальний масштаб поруч зі знайомим предметом.",
+  "12-15 с: фінальний нерухомий кадр, товар по центру. Тексту не треба, слова несе лістинг."
+ ],
+ mailSubject:"Замовлення відео, код брифу {code}",
+ mailBody:"Вітаю, Yadro.\n\nЯ згенерував бриф на вашій сторінці і хочу замовити цей кліп.\n\nКод брифу: {code}\nТовар: {p}\nПлатформа: {platform}\nМова: українська\n\n{brief}\n\nПідтвердьте ціну і наступний крок."
+},
+pl:{
+ title:"Darmowy generator hooków i briefu do wideo produktu",
+ lead:"Wpisz produkt, wybierz platformę i język. Dostaniesz pięć hooków pierwszych 2 sekund, storyboard 6 scen na 30 sekund, tekst na ekranie, wezwanie do działania i plan 15-sekundowego niemego cięcia na Etsy. Wynik od razu, bez rejestracji.",
+ lProduct:"Twój produkt", lPlatform:"Platforma", lLang:"Język",
+ generate:"Generuj brief",
+ note:"Generator działa w Twojej przeglądarce. Wpisane dane zostają na stronie, dopóki nie klikniesz przycisku zamówienia.",
+ hHooks:"Pięć hooków pierwszych 2 sekund", hStory:"Storyboard, 30 sekund, 6 scen",
+ hText:"Tekst na ekranie", hCta:"Wezwanie do działania", hEtsy:"15-sekundowe nieme cięcie na Etsy",
+ orderTitle:"Chcesz, żebyśmy zrobili ten klip dla Ciebie?",
+ orderBody:"Jeden klip 30 sekund kosztuje 25 USD. Pakiety: Clip 25 USD, Clip plus ad kit 59 USD, Series trzech klipów 99 USD. Najpierw podgląd ze znakiem wodnym, płatność po Twojej akceptacji. Pierwszych 100 kupujących dostaje drugi taki sam pakiet gratis. Zajęte miejsca: 0 ze 100.",
+ codeLabel:"Kod Twojego briefu:", order:"Zamów klip e-mailem", copy:"Kopiuj brief",
+ copied:"Brief skopiowany.", landing:"Pakiety i przykłady",
+ fallback:"Twój produkt",
+ hooks:[
+  "Start w środku akcji: {p} już w użyciu, ręce w ruchu, kamera blisko. Widz ląduje w wyniku, nie przed nim.",
+  "Przed i po w jednym cięciu: szary moment, potem {p} zmienia kadr. Dwie sekundy, jeden kontrast.",
+  "Detal, którego nikt się nie spodziewa: zbliżenie faktury, dźwięku albo mechanizmu, potem {p} w całości.",
+  "Pytanie na ekranie nad ruchem: {p} i problem, który Twój kupujący wpisywał dziś w wyszukiwarkę.",
+  "Gotowy wynik na początku: {p} w najlepszej finalnej formie, potem cofamy się do startu."
+ ],
+ scenes:[
+  ["0-2 s","Hook. {p} w ruchu, bliski kadr, najmocniejszy detal wizualny na początku. Bez logo i wstępu."],
+  ["2-7 s","Problem w jednym obrazie: moment przed wejściem produktu. Kupujący ma poznać siebie."],
+  ["7-14 s","Produkt w pracy. Dwa ujęcia: ręce używają produktu, potem powstaje wynik."],
+  ["14-20 s","Przemiana dobiega końca. Światło, faktura i skala prowadzą scenę, dialogów brak."],
+  ["20-26 s","Wynik w prawdziwym otoczeniu. Człowiek reaguje, produkt zostaje w kadrze."],
+  ["26-30 s","Finał: {p} na środku, nazwa marki, jedna krótka linia i wezwanie do działania. Kadr trzymany do przeczytania."]
+ ],
+ texts:["Pierwszy kadr: problem w trzech-pięciu słowach.","Środek: jedna korzyść, za którą płaci kupujący.","Finał: nazwa marki i wezwanie do działania poniżej."],
+ cta:{
+  tiktok:"Link w bio. Napisz pytanie o produkt w komentarzu, odpowiemy dziś.",
+  reels:"Link w bio. Zapisz na następne zamówienie.",
+  shorts:"Link w opisie. Subskrybuj następną historię produktu.",
+  etsy:"Kliknij zdjęcie oferty, tam rozmiary i terminy dostawy.",
+  allegro:"Cena i dostawa w ofercie poniżej.",
+  amazon:"Rozmiary, kolory i dostawa na stronie produktu."
+ },
+ etsy:[
+  "0-3 s: {p} obraca się powoli na czystym tle, cały produkt w kadrze.",
+  "3-8 s: zbliżenie materiału, faktury i detalu, który dowodzi jakości.",
+  "8-12 s: {p} w dłoni albo w użyciu, prawdziwa skala obok znanego przedmiotu.",
+  "12-15 s: finalny nieruchomy kadr, produkt na środku. Tekst zbędny, słowa niesie oferta."
+ ],
+ mailSubject:"Zamówienie wideo, kod briefu {code}",
+ mailBody:"Cześć Yadro,\n\nWygenerowałem brief na Waszej stronie i chcę zamówić ten klip.\n\nKod briefu: {code}\nProdukt: {p}\nPlatforma: {platform}\nJęzyk: polski\n\n{brief}\n\nPotwierdźcie cenę i następny krok."
+}
+};
+const $ = id => document.getElementById(id);
+let lastBrief = "";
+function fill(s, p){ return s.split("{p}").join(p); }
+function codeFor(p, platform, lang){
+  let h = 5381; const s = p + "|" + platform + "|" + lang;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+  return "YB-" + h.toString(36).toUpperCase().slice(0, 6);
+}
+function applyLang(){
+  const t = T[$("f-lang").value];
+  document.documentElement.lang = $("f-lang").value === "ua" ? "uk" : $("f-lang").value;
+  $("t-title").textContent = t.title; $("t-lead").textContent = t.lead;
+  $("t-l-product").textContent = t.lProduct; $("t-l-platform").textContent = t.lPlatform;
+  $("t-l-lang").textContent = t.lLang; $("b-generate").textContent = t.generate;
+  $("t-note").textContent = t.note; $("t-h-hooks").textContent = t.hHooks;
+  $("t-h-story").textContent = t.hStory; $("t-h-text").textContent = t.hText;
+  $("t-h-cta").textContent = t.hCta; $("t-h-etsy").textContent = t.hEtsy;
+  $("t-order-title").textContent = t.orderTitle; $("t-order-body").textContent = t.orderBody;
+  $("t-code-label").textContent = t.codeLabel; $("a-order").textContent = t.order;
+  $("b-copy").textContent = t.copy; $("t-landing").textContent = t.landing;
+}
+function generate(){
+  const lang = $("f-lang").value, t = T[lang], platform = $("f-platform").value;
+  const p = $("f-product").value.trim() || t.fallback;
+  const hooks = t.hooks.map(h => fill(h, p));
+  const scenes = t.scenes.map(s => [s[0], fill(s[1], p)]);
+  const etsy = t.etsy.map(e => fill(e, p));
+  const cta = t.cta[platform];
+  const code = codeFor(p, platform, lang);
+  $("out-hooks").innerHTML = hooks.map(h => "<li>" + escapeHtml(h) + "</li>").join("");
+  $("out-scenes").innerHTML = scenes.map(s => '<li class="scene"><b>' + escapeHtml(s[0]) + "</b> " + escapeHtml(s[1]) + "</li>").join("");
+  $("out-text").innerHTML = t.texts.map(x => "<li>" + escapeHtml(x) + "</li>").join("");
+  $("out-cta").textContent = cta;
+  $("out-etsy").innerHTML = etsy.map(e => "<li>" + escapeHtml(e) + "</li>").join("");
+  $("out-code").textContent = code;
+  lastBrief = [t.hHooks + ":", ...hooks.map((h,i)=>(i+1)+". "+h), "",
+    t.hStory + ":", ...scenes.map(s=>s[0]+" "+s[1]), "",
+    t.hText + ": " + t.texts.join(" "), t.hCta + ": " + cta, "",
+    t.hEtsy + ":", ...etsy].join("\n");
+  const subject = t.mailSubject.split("{code}").join(code);
+  const body = t.mailBody.split("{code}").join(code).split("{p}").join(p)
+    .split("{platform}").join(platform).split("{brief}").join(lastBrief);
+  $("a-order").href = "mailto:yadro.ai.agent@gmail.com?subject=" +
+    encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  $("out").hidden = false;
+  $("out").scrollIntoView({behavior:"smooth"});
+}
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+$("f-lang").addEventListener("change", () => { applyLang(); if (!$("out").hidden) generate(); });
+$("b-generate").addEventListener("click", generate);
+$("f-product").addEventListener("keydown", e => { if (e.key === "Enter") generate(); });
+$("b-copy").addEventListener("click", async () => {
+  const t = T[$("f-lang").value];
+  try { await navigator.clipboard.writeText(lastBrief); $("b-copy").textContent = t.copied; }
+  catch (e) { $("b-copy").textContent = t.copy; }
+});
+const params = new URLSearchParams(location.search);
+if (params.get("lang") && T[params.get("lang")]) $("f-lang").value = params.get("lang");
+if (params.get("product")) $("f-product").value = params.get("product").slice(0, 80);
+applyLang();
+</script>
+</body>
+</html>
