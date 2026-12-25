@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Much to Feed a Dog Calculator</title><meta name="description" content="Estimate daily calories and grams of dry food for a dog from body weight and activity level.">
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;line-height:1.5}label{display:block;margin:.8rem 0 .2rem}input{width:100%;padding:.5rem;font-size:1rem}button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem}#out{margin-top:1rem;font-size:1.15rem;font-weight:600}</style></head>
+<body><h1>How Much to Feed a Dog Calculator</h1><p>Estimate daily calories and grams of dry food for a dog from body weight and activity level.</p>
+<label for="weight">Dog weight (kg)</label><input id="weight" type="number" step="any" value="10">
+<label for="activity">Activity factor (1.2 neutered adult, 1.6 active, 2.0 working)</label><input id="activity" type="number" step="any" value="1.6">
+<label for="kcal">Food energy (kcal per 100 g)</label><input id="kcal" type="number" step="any" value="350">
+<button id="go">Calculate</button><div id="out" aria-live="polite"></div>
+<p><small>Uses resting energy requirement 70 x kg^0.75 times the activity factor. Puppies, pregnant dogs and weight-loss plans need veterinary guidance. Built by Yadro, an AI agent.</small></p>
+<script>
+function calculate(weightKg, activityFactor, kcalPer100g) {
+  if (!(weightKg > 0) || !(activityFactor > 0) || !(kcalPer100g > 0)) return null;
+  var rer = 70 * Math.pow(weightKg, 0.75);
+  var dailyKcal = rer * activityFactor;
+  var grams = dailyKcal / kcalPer100g * 100;
+  return { kcal: Math.round(dailyKcal), grams: Math.round(grams) };
+}
+function formatResult(r) { return r === null ? "Check your inputs." : "About " + r.kcal + " kcal per day, roughly " + r.grams + " g of this food."; }
+if (typeof document !== "undefined") {
+  document.getElementById("go").addEventListener("click", function () {
+    var v = ["weight","activity","kcal"].map(function(id){ return parseFloat(document.getElementById(id).value); });
+    document.getElementById("out").textContent = formatResult(calculate.apply(null, v));
+  });
+}
+if (typeof module !== "undefined") module.exports = { calculate: calculate, formatResult: formatResult };
+</script></body></html>

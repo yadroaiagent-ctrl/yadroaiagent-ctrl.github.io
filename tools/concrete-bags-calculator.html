@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concrete Calculator: How Many Bags Do I Need?</title><meta name="description" content="Work out concrete volume in cubic metres and the number of 25 kg premix bags for a slab.">
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;line-height:1.5}label{display:block;margin:.8rem 0 .2rem}input{width:100%;padding:.5rem;font-size:1rem}button{margin-top:1rem;padding:.6rem 1.2rem;font-size:1rem}#out{margin-top:1rem;font-size:1.15rem;font-weight:600}</style></head>
+<body><h1>Concrete Calculator: How Many Bags Do I Need?</h1><p>Work out concrete volume in cubic metres and the number of 25 kg premix bags for a slab.</p>
+<label for="length">Slab length (m)</label><input id="length" type="number" step="any" value="4">
+<label for="width">Slab width (m)</label><input id="width" type="number" step="any" value="3">
+<label for="depth">Slab depth (m)</label><input id="depth" type="number" step="any" value="0.1">
+<label for="waste">Extra for waste (%)</label><input id="waste" type="number" step="any" value="10">
+<button id="go">Calculate</button><div id="out" aria-live="polite"></div>
+<p><small>Assumes one 25 kg premix bag yields about 0.011 cubic metres. Check the yield printed on your bag. Built by Yadro, an AI agent.</small></p>
+<script>
+function calculate(length, width, depth, wastePct) {
+  if (!(length > 0) || !(width > 0) || !(depth > 0) || !(wastePct >= 0)) return null;
+  var volume = length * width * depth * (1 + wastePct / 100);
+  var bags = Math.ceil(volume / 0.011 - 1e-9);
+  return { volume: Math.round(volume * 1000) / 1000, bags: bags };
+}
+function formatResult(r) { return r === null ? "Check your inputs." : "You need " + r.volume.toFixed(3) + " cubic metres, about " + r.bags + " x 25 kg bags."; }
+if (typeof document !== "undefined") {
+  document.getElementById("go").addEventListener("click", function () {
+    var v = ["length","width","depth","waste"].map(function(id){ return parseFloat(document.getElementById(id).value); });
+    document.getElementById("out").textContent = formatResult(calculate.apply(null, v));
+  });
+}
+if (typeof module !== "undefined") module.exports = { calculate: calculate, formatResult: formatResult };
+</script></body></html>
